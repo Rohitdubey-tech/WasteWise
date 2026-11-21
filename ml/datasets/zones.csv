@@ -1,0 +1,9 @@
+zone_id,name,zone_type,lat,lon,population_density,collection_interval_days,n_bins
+Z1,Central Business District,commercial,12.9756,77.6006,14500,1,18
+Z2,Old Market Quarter,market,12.9596,77.6086,18200,1,16
+Z3,Lakeside Residency,residential,12.9976,77.5766,11800,3,17
+Z4,Green Valley Homes,residential,12.9416,77.5706,9600,3,15
+Z5,University Campus,institutional,13.0036,77.6226,7400,2,13
+Z6,Industrial Estate,industrial,12.9336,77.6346,3100,2,12
+Z7,Tech Corridor,commercial,12.9836,77.6406,12600,2,14
+Z8,Riverside Mixed-Use,mixed,12.9656,77.5546,13300,2,15
