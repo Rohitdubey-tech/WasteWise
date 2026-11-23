@@ -1,0 +1,2560 @@
+{
+  "overall": {
+    "mae": 8.877,
+    "rmse": 13.075,
+    "r2": 0.9068,
+    "mape": 15.49,
+    "wmape": 13.72
+  },
+  "by_zone_type": {
+    "commercial": {
+      "mae": 7.548,
+      "rmse": 10.879,
+      "r2": 0.8945,
+      "mape": 13.94,
+      "wmape": 12.67,
+      "rows": 1920
+    },
+    "industrial": {
+      "mae": 10.181,
+      "rmse": 15.241,
+      "r2": 0.9108,
+      "mape": 17.6,
+      "wmape": 14.28,
+      "rows": 720
+    },
+    "institutional": {
+      "mae": 7.476,
+      "rmse": 10.361,
+      "r2": 0.8828,
+      "mape": 16.77,
+      "wmape": 14.5,
+      "rows": 780
+    },
+    "market": {
+      "mae": 13.578,
+      "rmse": 19.501,
+      "r2": 0.8829,
+      "mape": 15.18,
+      "wmape": 13.94,
+      "rows": 960
+    },
+    "mixed": {
+      "mae": 9.61,
+      "rmse": 13.677,
+      "r2": 0.9051,
+      "mape": 15.05,
+      "wmape": 13.44,
+      "rows": 900
+    },
+    "residential": {
+      "mae": 7.593,
+      "rmse": 10.685,
+      "r2": 0.8919,
+      "mape": 16.08,
+      "wmape": 14.29,
+      "rows": 1920
+    }
+  },
+  "by_waste_type": {
+    "general": {
+      "mae": 9.391,
+      "rmse": 13.681,
+      "r2": 0.8978,
+      "mape": 15.91,
+      "wmape": 14.12,
+      "rows": 3840
+    },
+    "organic": {
+      "mae": 11.714,
+      "rmse": 16.715,
+      "r2": 0.89,
+      "mape": 15.52,
+      "wmape": 13.45,
+      "rows": 1200
+    },
+    "recyclable": {
+      "mae": 6.388,
+      "rmse": 9.05,
+      "r2": 0.9104,
+      "mape": 14.71,
+      "wmape": 13.05,
+      "rows": 2160
+    }
+  },
+  "overflow_alerts": {
+    "precision": 0.7975,
+    "recall": 0.878,
+    "f1": 0.8358,
+    "confusion": {
+      "tp": 504,
+      "fp": 128,
+      "fn": 70,
+      "tn": 6459
+    },
+    "actual_overflows": 574
+  },
+  "daily_city_total": [
+    {
+      "date": "2026-10-21",
+      "actual": 9167.4,
+      "prediction": 9046.3
+    },
+    {
+      "date": "2026-10-22",
+      "actual": 8992.0,
+      "prediction": 9027.2
+    },
+    {
+      "date": "2026-10-23",
+      "actual": 9016.2,
+      "prediction": 8434.2
+    },
+    {
+      "date": "2026-10-24",
+      "actual": 8054.1,
+      "prediction": 8219.7
+    },
+    {
+      "date": "2026-10-25",
+      "actual": 7216.8,
+      "prediction": 7478.7
+    },
+    {
+      "date": "2026-10-26",
+      "actual": 8709.0,
+      "prediction": 9297.3
+    },
+    {
+      "date": "2026-10-27",
+      "actual": 8467.3,
+      "prediction": 8666.8
+    },
+    {
+      "date": "2026-10-28",
+      "actual": 8851.5,
+      "prediction": 9066.3
+    },
+    {
+      "date": "2026-10-29",
+      "actual": 9054.4,
+      "prediction": 9066.1
+    },
+    {
+      "date": "2026-10-30",
+      "actual": 9281.3,
+      "prediction": 9213.2
+    },
+    {
+      "date": "2026-10-31",
+      "actual": 8073.4,
+      "prediction": 8550.6
+    },
+    {
+      "date": "2026-11-01",
+      "actual": 7236.6,
+      "prediction": 7395.7
+    },
+    {
+      "date": "2026-11-02",
+      "actual": 8787.5,
+      "prediction": 9488.7
+    },
+    {
+      "date": "2026-11-03",
+      "actual": 8431.3,
+      "prediction": 8868.9
+    },
+    {
+      "date": "2026-11-04",
+      "actual": 8127.5,
+      "prediction": 8445.0
+    },
+    {
+      "date": "2026-11-05",
+      "actual": 9373.8,
+      "prediction": 9656.7
+    },
+    {
+      "date": "2026-11-06",
+      "actual": 9461.7,
+      "prediction": 9673.7
+    },
+    {
+      "date": "2026-11-07",
+      "actual": 7819.1,
+      "prediction": 8675.0
+    },
+    {
+      "date": "2026-11-08",
+      "actual": 7232.1,
+      "prediction": 7126.6
+    },
+    {
+      "date": "2026-11-09",
+      "actual": 7193.0,
+      "prediction": 8346.0
+    },
+    {
+      "date": "2026-11-10",
+      "actual": 8448.7,
+      "prediction": 8809.7
+    },
+    {
+      "date": "2026-11-11",
+      "actual": 8430.6,
+      "prediction": 9021.6
+    },
+    {
+      "date": "2026-11-12",
+      "actual": 8509.3,
+      "prediction": 9288.6
+    },
+    {
+      "date": "2026-11-13",
+      "actual": 8794.1,
+      "prediction": 8569.5
+    },
+    {
+      "date": "2026-11-14",
+      "actual": 7919.7,
+      "prediction": 8514.9
+    },
+    {
+      "date": "2026-11-15",
+      "actual": 6815.2,
+      "prediction": 7232.8
+    },
+    {
+      "date": "2026-11-16",
+      "actual": 7472.7,
+      "prediction": 8615.7
+    },
+    {
+      "date": "2026-11-17",
+      "actual": 7220.7,
+      "prediction": 8290.6
+    },
+    {
+      "date": "2026-11-18",
+      "actual": 7653.8,
+      "prediction": 8490.3
+    },
+    {
+      "date": "2026-11-19",
+      "actual": 8095.0,
+      "prediction": 9237.5
+    },
+    {
+      "date": "2026-11-20",
+      "actual": 8079.0,
+      "prediction": 8675.3
+    },
+    {
+      "date": "2026-11-21",
+      "actual": 6896.5,
+      "prediction": 8135.5
+    },
+    {
+      "date": "2026-11-22",
+      "actual": 5731.7,
+      "prediction": 6594.6
+    },
+    {
+      "date": "2026-11-23",
+      "actual": 7541.4,
+      "prediction": 8018.2
+    },
+    {
+      "date": "2026-11-24",
+      "actual": 7367.6,
+      "prediction": 7838.9
+    },
+    {
+      "date": "2026-11-25",
+      "actual": 8019.1,
+      "prediction": 8490.6
+    },
+    {
+      "date": "2026-11-26",
+      "actual": 7456.9,
+      "prediction": 8247.0
+    },
+    {
+      "date": "2026-11-27",
+      "actual": 7603.0,
+      "prediction": 8352.1
+    },
+    {
+      "date": "2026-11-28",
+      "actual": 6759.4,
+      "prediction": 7397.4
+    },
+    {
+      "date": "2026-11-29",
+      "actual": 5714.0,
+      "prediction": 6314.6
+    },
+    {
+      "date": "2026-11-30",
+      "actual": 7516.1,
+      "prediction": 7810.1
+    },
+    {
+      "date": "2026-12-01",
+      "actual": 7652.1,
+      "prediction": 8013.6
+    },
+    {
+      "date": "2026-12-02",
+      "actual": 7557.1,
+      "prediction": 7870.8
+    },
+    {
+      "date": "2026-12-03",
+      "actual": 7467.6,
+      "prediction": 8016.6
+    },
+    {
+      "date": "2026-12-04",
+      "actual": 7789.1,
+      "prediction": 8097.7
+    },
+    {
+      "date": "2026-12-05",
+      "actual": 6755.4,
+      "prediction": 7290.2
+    },
+    {
+      "date": "2026-12-06",
+      "actual": 5670.6,
+      "prediction": 5928.4
+    },
+    {
+      "date": "2026-12-07",
+      "actual": 7505.8,
+      "prediction": 7695.6
+    },
+    {
+      "date": "2026-12-08",
+      "actual": 7455.5,
+      "prediction": 7664.6
+    },
+    {
+      "date": "2026-12-09",
+      "actual": 7303.7,
+      "prediction": 7756.3
+    },
+    {
+      "date": "2026-12-10",
+      "actual": 7380.4,
+      "prediction": 7821.1
+    },
+    {
+      "date": "2026-12-11",
+      "actual": 7846.7,
+      "prediction": 7549.8
+    },
+    {
+      "date": "2026-12-12",
+      "actual": 6749.8,
+      "prediction": 7172.8
+    },
+    {
+      "date": "2026-12-13",
+      "actual": 5841.9,
+      "prediction": 5906.3
+    },
+    {
+      "date": "2026-12-14",
+      "actual": 8135.2,
+      "prediction": 8100.6
+    },
+    {
+      "date": "2026-12-15",
+      "actual": 7695.8,
+      "prediction": 7929.3
+    },
+    {
+      "date": "2026-12-16",
+      "actual": 7724.3,
+      "prediction": 8102.1
+    },
+    {
+      "date": "2026-12-17",
+      "actual": 7728.1,
+      "prediction": 7672.2
+    },
+    {
+      "date": "2026-12-18",
+      "actual": 7794.1,
+      "prediction": 7656.3
+    },
+    {
+      "date": "2026-12-19",
+      "actual": 7109.4,
+      "prediction": 7273.6
+    }
+  ],
+  "scatter_sample": [
+    {
+      "actual": 37.7,
+      "predicted": 46.21,
+      "zone_type": "residential"
+    },
+    {
+      "actual": 15.97,
+      "predicted": 18.4,
+      "zone_type": "residential"
+    },
+    {
+      "actual": 56.78,
+      "predicted": 60.48,
+      "zone_type": "institutional"
+    },
+    {
+      "actual": 72.25,
+      "predicted": 77.77,
+      "zone_type": "market"
+    },
+    {
+      "actual": 12.16,
+      "predicted": 14.82,
+      "zone_type": "residential"
+    },
+    {
+      "actual": 70.61,
+      "predicted": 67.87,
+      "zone_type": "commercial"
+    },
+    {
+      "actual": 54.32,
+      "predicted": 59.52,
+      "zone_type": "commercial"
+    },
+    {
+      "actual": 71.32,
+      "predicted": 73.91,
+      "zone_type": "residential"
+    },
+    {
+      "actual": 42.04,
+      "predicted": 55.57,
+      "zone_type": "residential"
+    },
+    {
+      "actual": 129.18,
+      "predicted": 103.78,
+      "zone_type": "market"
+    },
+    {
+      "actual": 141.91,
+      "predicted": 149.77,
+      "zone_type": "market"
+    },
+    {
+      "actual": 160.77,
+      "predicted": 152.4,
+      "zone_type": "market"
+    },
+    {
+      "actual": 53.61,
+      "predicted": 61.39,
+      "zone_type": "residential"
+    },
+    {
+      "actual": 15.7,
+      "predicted": 17.82,
+      "zone_type": "residential"
+    },
+    {
+      "actual": 31.46,
+      "predicted": 35.67,
+      "zone_type": "residential"
+    },
+    {
+      "actual": 82.06,
+      "predicted": 81.76,
+      "zone_type": "residential"
+    },
+    {
+      "actual": 170.55,
+      "predicted": 157.36,
+      "zone_type": "mixed"
+    },
+    {
+      "actual": 86.05,
+      "predicted": 78.04,
+      "zone_type": "commercial"
+    },
+    {
+      "actual": 76.18,
+      "predicted": 86.8,
+      "zone_type": "commercial"
+    },
+    {
+      "actual": 19.7,
+      "predicted": 22.81,
+      "zone_type": "residential"
+    },
+    {
+      "actual": 41.43,
+      "predicted": 44.73,
+      "zone_type": "residential"
+    },
+    {
+      "actual": 80.13,
+      "predicted": 107.11,
+      "zone_type": "institutional"
+    },
+    {
+      "actual": 111.11,
+      "predicted": 120.01,
+      "zone_type": "residential"
+    },
+    {
+      "actual": 12.25,
+      "predicted": 14.63,
+      "zone_type": "residential"
+    },
+    {
+      "actual": 16.21,
+      "predicted": 22.36,
+      "zone_type": "mixed"
+    },
+    {
+      "actual": 11.35,
+      "predicted": 14.73,
+      "zone_type": "residential"
+    },
+    {
+      "actual": 15.37,
+      "predicted": 17.41,
+      "zone_type": "commercial"
+    },
+    {
+      "actual": 32.68,
+      "predicted": 36.7,
+      "zone_type": "commercial"
+    },
+    {
+      "actual": 39.13,
+      "predicted": 56.71,
+      "zone_type": "institutional"
+    },
+    {
+      "actual": 75.41,
+      "predicted": 86.66,
+      "zone_type": "residential"
+    },
+    {
+      "actual": 51.33,
+      "predicted": 62.13,
+      "zone_type": "commercial"
+    },
+    {
+      "actual": 40.03,
+      "predicted": 37.21,
+      "zone_type": "residential"
+    },
+    {
+      "actual": 59.58,
+      "predicted": 70.82,
+      "zone_type": "residential"
+    },
+    {
+      "actual": 115.15,
+      "predicted": 143.2,
+      "zone_type": "residential"
+    },
+    {
+      "actual": 50.82,
+      "predicted": 46.56,
+      "zone_type": "mixed"
+    },
+    {
+      "actual": 65.05,
+      "predicted": 80.51,
+      "zone_type": "residential"
+    },
+    {
+      "actual": 105.15,
+      "predicted": 100.11,
+      "zone_type": "commercial"
+    },
+    {
+      "actual": 92.77,
+      "predicted": 143.37,
+      "zone_type": "commercial"
+    },
+    {
+      "actual": 32.03,
+      "predicted": 30.46,
+      "zone_type": "residential"
+    },
+    {
+      "actual": 6.44,
+      "predicted": 7.55,
+      "zone_type": "industrial"
+    },
+    {
+      "actual": 47.12,
+      "predicted": 40.27,
+      "zone_type": "residential"
+    },
+    {
+      "actual": 37.26,
+      "predicted": 38.04,
+      "zone_type": "residential"
+    },
+    {
+      "actual": 57.46,
+      "predicted": 67.11,
+      "zone_type": "institutional"
+    },
+    {
+      "actual": 56.61,
+      "predicted": 56.82,
+      "zone_type": "institutional"
+    },
+    {
+      "actual": 107.82,
+      "predicted": 116.56,
+      "zone_type": "residential"
+    },
+    {
+      "actual": 3.01,
+      "predicted": 0.67,
+      "zone_type": "industrial"
+    },
+    {
+      "actual": 68.43,
+      "predicted": 79.48,
+      "zone_type": "institutional"
+    },
+    {
+      "actual": 15.99,
+      "predicted": 20.2,
+      "zone_type": "residential"
+    },
+    {
+      "actual": 32.68,
+      "predicted": 33.64,
+      "zone_type": "residential"
+    },
+    {
+      "actual": 57.81,
+      "predicted": 66.3,
+      "zone_type": "institutional"
+    },
+    {
+      "actual": 96.7,
+      "predicted": 88.73,
+      "zone_type": "commercial"
+    },
+    {
+      "actual": 39.52,
+      "predicted": 48.44,
+      "zone_type": "commercial"
+    },
+    {
+      "actual": 76.83,
+      "predicted": 78.9,
+      "zone_type": "commercial"
+    },
+    {
+      "actual": 99.03,
+      "predicted": 100.31,
+      "zone_type": "residential"
+    },
+    {
+      "actual": 17.03,
+      "predicted": 15.64,
+      "zone_type": "commercial"
+    },
+    {
+      "actual": 102.19,
+      "predicted": 115.89,
+      "zone_type": "commercial"
+    },
+    {
+      "actual": 42.18,
+      "predicted": 50.51,
+      "zone_type": "industrial"
+    },
+    {
+      "actual": 54.86,
+      "predicted": 60.49,
+      "zone_type": "residential"
+    },
+    {
+      "actual": 91.49,
+      "predicted": 80.99,
+      "zone_type": "residential"
+    },
+    {
+      "actual": 20.36,
+      "predicted": 24.45,
+      "zone_type": "industrial"
+    },
+    {
+      "actual": 32.88,
+      "predicted": 32.17,
+      "zone_type": "commercial"
+    },
+    {
+      "actual": 46.13,
+      "predicted": 43.9,
+      "zone_type": "industrial"
+    },
+    {
+      "actual": 147.32,
+      "predicted": 186.07,
+      "zone_type": "market"
+    },
+    {
+      "actual": 77.27,
+      "predicted": 80.64,
+      "zone_type": "commercial"
+    },
+    {
+      "actual": 51.93,
+      "predicted": 63.08,
+      "zone_type": "residential"
+    },
+    {
+      "actual": 33.78,
+      "predicted": 48.12,
+      "zone_type": "institutional"
+    },
+    {
+      "actual": 15.82,
+      "predicted": 19.56,
+      "zone_type": "commercial"
+    },
+    {
+      "actual": 58.25,
+      "predicted": 72.79,
+      "zone_type": "residential"
+    },
+    {
+      "actual": 70.05,
+      "predicted": 80.24,
+      "zone_type": "market"
+    },
+    {
+      "actual": 176.52,
+      "predicted": 142.75,
+      "zone_type": "industrial"
+    },
+    {
+      "actual": 60.69,
+      "predicted": 69.01,
+      "zone_type": "market"
+    },
+    {
+      "actual": 64.76,
+      "predicted": 62.93,
+      "zone_type": "market"
+    },
+    {
+      "actual": 70.2,
+      "predicted": 70.44,
+      "zone_type": "residential"
+    },
+    {
+      "actual": 48.83,
+      "predicted": 61.57,
+      "zone_type": "residential"
+    },
+    {
+      "actual": 129.07,
+      "predicted": 171.25,
+      "zone_type": "market"
+    },
+    {
+      "actual": 28.69,
+      "predicted": 30.12,
+      "zone_type": "commercial"
+    },
+    {
+      "actual": 18.88,
+      "predicted": 21.95,
+      "zone_type": "mixed"
+    },
+    {
+      "actual": 80.36,
+      "predicted": 82.69,
+      "zone_type": "commercial"
+    },
+    {
+      "actual": 72.13,
+      "predicted": 94.06,
+      "zone_type": "mixed"
+    },
+    {
+      "actual": 60.01,
+      "predicted": 74.18,
+      "zone_type": "institutional"
+    },
+    {
+      "actual": 66.74,
+      "predicted": 61.41,
+      "zone_type": "institutional"
+    },
+    {
+      "actual": 132.33,
+      "predicted": 142.1,
+      "zone_type": "commercial"
+    },
+    {
+      "actual": 75.78,
+      "predicted": 87.91,
+      "zone_type": "commercial"
+    },
+    {
+      "actual": 37.91,
+      "predicted": 37.65,
+      "zone_type": "market"
+    },
+    {
+      "actual": 34.62,
+      "predicted": 33.12,
+      "zone_type": "commercial"
+    },
+    {
+      "actual": 21.72,
+      "predicted": 22.67,
+      "zone_type": "residential"
+    },
+    {
+      "actual": 80.98,
+      "predicted": 85.77,
+      "zone_type": "residential"
+    },
+    {
+      "actual": 64.97,
+      "predicted": 58.96,
+      "zone_type": "residential"
+    },
+    {
+      "actual": 8.62,
+      "predicted": 13.2,
+      "zone_type": "industrial"
+    },
+    {
+      "actual": 31.65,
+      "predicted": 36.42,
+      "zone_type": "residential"
+    },
+    {
+      "actual": 59.48,
+      "predicted": 53.7,
+      "zone_type": "commercial"
+    },
+    {
+      "actual": 38.89,
+      "predicted": 42.32,
+      "zone_type": "commercial"
+    },
+    {
+      "actual": 32.89,
+      "predicted": 37.81,
+      "zone_type": "residential"
+    },
+    {
+      "actual": 67.13,
+      "predicted": 76.21,
+      "zone_type": "mixed"
+    },
+    {
+      "actual": 31.86,
+      "predicted": 31.37,
+      "zone_type": "industrial"
+    },
+    {
+      "actual": 92.62,
+      "predicted": 77.34,
+      "zone_type": "commercial"
+    },
+    {
+      "actual": 47.05,
+      "predicted": 64.32,
+      "zone_type": "institutional"
+    },
+    {
+      "actual": 42.04,
+      "predicted": 37.52,
+      "zone_type": "mixed"
+    },
+    {
+      "actual": 79.38,
+      "predicted": 170.41,
+      "zone_type": "commercial"
+    },
+    {
+      "actual": 39.98,
+      "predicted": 46.08,
+      "zone_type": "commercial"
+    },
+    {
+      "actual": 14.48,
+      "predicted": 17.02,
+      "zone_type": "industrial"
+    },
+    {
+      "actual": 65.01,
+      "predicted": 77.58,
+      "zone_type": "mixed"
+    },
+    {
+      "actual": 25.02,
+      "predicted": 26.87,
+      "zone_type": "commercial"
+    },
+    {
+      "actual": 79.85,
+      "predicted": 82.59,
+      "zone_type": "market"
+    },
+    {
+      "actual": 84.02,
+      "predicted": 75.87,
+      "zone_type": "residential"
+    },
+    {
+      "actual": 84.33,
+      "predicted": 80.7,
+      "zone_type": "market"
+    },
+    {
+      "actual": 54.78,
+      "predicted": 59.83,
+      "zone_type": "institutional"
+    },
+    {
+      "actual": 64.9,
+      "predicted": 72.58,
+      "zone_type": "commercial"
+    },
+    {
+      "actual": 135.55,
+      "predicted": 151.4,
+      "zone_type": "mixed"
+    },
+    {
+      "actual": 61.32,
+      "predicted": 80.47,
+      "zone_type": "residential"
+    },
+    {
+      "actual": 14.59,
+      "predicted": 16.79,
+      "zone_type": "residential"
+    },
+    {
+      "actual": 22.01,
+      "predicted": 27.95,
+      "zone_type": "mixed"
+    },
+    {
+      "actual": 47.04,
+      "predicted": 59.1,
+      "zone_type": "residential"
+    },
+    {
+      "actual": 27.18,
+      "predicted": 25.8,
+      "zone_type": "commercial"
+    },
+    {
+      "actual": 16.77,
+      "predicted": 17.73,
+      "zone_type": "mixed"
+    },
+    {
+      "actual": 106.26,
+      "predicted": 112.39,
+      "zone_type": "residential"
+    },
+    {
+      "actual": 53.73,
+      "predicted": 55.93,
+      "zone_type": "market"
+    },
+    {
+      "actual": 15.87,
+      "predicted": 18.59,
+      "zone_type": "commercial"
+    },
+    {
+      "actual": 35.13,
+      "predicted": 33.43,
+      "zone_type": "market"
+    },
+    {
+      "actual": 65.72,
+      "predicted": 54.41,
+      "zone_type": "commercial"
+    },
+    {
+      "actual": 42.8,
+      "predicted": 40.74,
+      "zone_type": "residential"
+    },
+    {
+      "actual": 31.5,
+      "predicted": 27.99,
+      "zone_type": "industrial"
+    },
+    {
+      "actual": 85.95,
+      "predicted": 87.38,
+      "zone_type": "mixed"
+    },
+    {
+      "actual": 68.97,
+      "predicted": 73.42,
+      "zone_type": "industrial"
+    },
+    {
+      "actual": 68.81,
+      "predicted": 76.56,
+      "zone_type": "commercial"
+    },
+    {
+      "actual": 46.65,
+      "predicted": 52.36,
+      "zone_type": "mixed"
+    },
+    {
+      "actual": 63.48,
+      "predicted": 60.0,
+      "zone_type": "industrial"
+    },
+    {
+      "actual": 60.2,
+      "predicted": 65.62,
+      "zone_type": "market"
+    },
+    {
+      "actual": 137.85,
+      "predicted": 134.44,
+      "zone_type": "commercial"
+    },
+    {
+      "actual": 14.49,
+      "predicted": 15.9,
+      "zone_type": "residential"
+    },
+    {
+      "actual": 34.28,
+      "predicted": 44.25,
+      "zone_type": "residential"
+    },
+    {
+      "actual": 95.96,
+      "predicted": 104.23,
+      "zone_type": "residential"
+    },
+    {
+      "actual": 44.06,
+      "predicted": 51.82,
+      "zone_type": "residential"
+    },
+    {
+      "actual": 105.78,
+      "predicted": 99.38,
+      "zone_type": "commercial"
+    },
+    {
+      "actual": 148.53,
+      "predicted": 125.35,
+      "zone_type": "mixed"
+    },
+    {
+      "actual": 18.47,
+      "predicted": 18.85,
+      "zone_type": "commercial"
+    },
+    {
+      "actual": 73.26,
+      "predicted": 69.87,
+      "zone_type": "institutional"
+    },
+    {
+      "actual": 76.56,
+      "predicted": 79.3,
+      "zone_type": "institutional"
+    },
+    {
+      "actual": 5.39,
+      "predicted": 3.13,
+      "zone_type": "institutional"
+    },
+    {
+      "actual": 116.08,
+      "predicted": 154.67,
+      "zone_type": "commercial"
+    },
+    {
+      "actual": 6.95,
+      "predicted": 8.28,
+      "zone_type": "industrial"
+    },
+    {
+      "actual": 57.75,
+      "predicted": 52.92,
+      "zone_type": "residential"
+    },
+    {
+      "actual": 64.29,
+      "predicted": 55.16,
+      "zone_type": "residential"
+    },
+    {
+      "actual": 167.88,
+      "predicted": 183.01,
+      "zone_type": "mixed"
+    },
+    {
+      "actual": 205.93,
+      "predicted": 222.7,
+      "zone_type": "market"
+    },
+    {
+      "actual": 33.82,
+      "predicted": 37.29,
+      "zone_type": "mixed"
+    },
+    {
+      "actual": 18.05,
+      "predicted": 20.65,
+      "zone_type": "market"
+    },
+    {
+      "actual": 55.01,
+      "predicted": 67.71,
+      "zone_type": "mixed"
+    },
+    {
+      "actual": 56.31,
+      "predicted": 43.15,
+      "zone_type": "residential"
+    },
+    {
+      "actual": 181.29,
+      "predicted": 124.46,
+      "zone_type": "mixed"
+    },
+    {
+      "actual": 92.4,
+      "predicted": 70.63,
+      "zone_type": "institutional"
+    },
+    {
+      "actual": 142.15,
+      "predicted": 149.01,
+      "zone_type": "commercial"
+    },
+    {
+      "actual": 108.59,
+      "predicted": 113.69,
+      "zone_type": "mixed"
+    },
+    {
+      "actual": 131.41,
+      "predicted": 137.09,
+      "zone_type": "market"
+    },
+    {
+      "actual": 176.6,
+      "predicted": 155.74,
+      "zone_type": "industrial"
+    },
+    {
+      "actual": 31.7,
+      "predicted": 36.67,
+      "zone_type": "mixed"
+    },
+    {
+      "actual": 43.91,
+      "predicted": 38.22,
+      "zone_type": "mixed"
+    },
+    {
+      "actual": 24.91,
+      "predicted": 26.47,
+      "zone_type": "residential"
+    },
+    {
+      "actual": 76.98,
+      "predicted": 77.44,
+      "zone_type": "commercial"
+    },
+    {
+      "actual": 44.37,
+      "predicted": 55.93,
+      "zone_type": "commercial"
+    },
+    {
+      "actual": 77.01,
+      "predicted": 64.34,
+      "zone_type": "commercial"
+    },
+    {
+      "actual": 77.84,
+      "predicted": 69.92,
+      "zone_type": "mixed"
+    },
+    {
+      "actual": 21.29,
+      "predicted": 30.96,
+      "zone_type": "residential"
+    },
+    {
+      "actual": 58.28,
+      "predicted": 57.38,
+      "zone_type": "residential"
+    },
+    {
+      "actual": 109.13,
+      "predicted": 98.78,
+      "zone_type": "commercial"
+    },
+    {
+      "actual": 58.08,
+      "predicted": 80.65,
+      "zone_type": "residential"
+    },
+    {
+      "actual": 27.15,
+      "predicted": 28.92,
+      "zone_type": "commercial"
+    },
+    {
+      "actual": 95.98,
+      "predicted": 89.19,
+      "zone_type": "mixed"
+    },
+    {
+      "actual": 60.15,
+      "predicted": 62.92,
+      "zone_type": "commercial"
+    },
+    {
+      "actual": 13.8,
+      "predicted": 16.16,
+      "zone_type": "residential"
+    },
+    {
+      "actual": 44.62,
+      "predicted": 56.29,
+      "zone_type": "residential"
+    },
+    {
+      "actual": 138.8,
+      "predicted": 121.11,
+      "zone_type": "residential"
+    },
+    {
+      "actual": 46.6,
+      "predicted": 70.09,
+      "zone_type": "residential"
+    },
+    {
+      "actual": 15.22,
+      "predicted": 16.39,
+      "zone_type": "institutional"
+    },
+    {
+      "actual": 25.67,
+      "predicted": 45.5,
+      "zone_type": "residential"
+    },
+    {
+      "actual": 24.65,
+      "predicted": 26.58,
+      "zone_type": "market"
+    },
+    {
+      "actual": 75.77,
+      "predicted": 85.38,
+      "zone_type": "market"
+    },
+    {
+      "actual": 86.28,
+      "predicted": 85.91,
+      "zone_type": "industrial"
+    },
+    {
+      "actual": 25.18,
+      "predicted": 30.89,
+      "zone_type": "market"
+    },
+    {
+      "actual": 176.78,
+      "predicted": 219.74,
+      "zone_type": "market"
+    },
+    {
+      "actual": 111.19,
+      "predicted": 123.64,
+      "zone_type": "residential"
+    },
+    {
+      "actual": 11.35,
+      "predicted": 9.79,
+      "zone_type": "residential"
+    },
+    {
+      "actual": 23.59,
+      "predicted": 25.95,
+      "zone_type": "commercial"
+    },
+    {
+      "actual": 30.96,
+      "predicted": 31.26,
+      "zone_type": "residential"
+    },
+    {
+      "actual": 71.05,
+      "predicted": 77.04,
+      "zone_type": "commercial"
+    },
+    {
+      "actual": 50.8,
+      "predicted": 49.38,
+      "zone_type": "commercial"
+    },
+    {
+      "actual": 17.41,
+      "predicted": 18.58,
+      "zone_type": "residential"
+    },
+    {
+      "actual": 36.77,
+      "predicted": 44.8,
+      "zone_type": "residential"
+    },
+    {
+      "actual": 31.51,
+      "predicted": 35.8,
+      "zone_type": "mixed"
+    },
+    {
+      "actual": 50.73,
+      "predicted": 52.27,
+      "zone_type": "residential"
+    },
+    {
+      "actual": 23.48,
+      "predicted": 23.86,
+      "zone_type": "residential"
+    },
+    {
+      "actual": 38.19,
+      "predicted": 44.39,
+      "zone_type": "institutional"
+    },
+    {
+      "actual": 153.07,
+      "predicted": 153.25,
+      "zone_type": "industrial"
+    },
+    {
+      "actual": 84.14,
+      "predicted": 73.54,
+      "zone_type": "commercial"
+    },
+    {
+      "actual": 70.46,
+      "predicted": 79.43,
+      "zone_type": "commercial"
+    },
+    {
+      "actual": 130.72,
+      "predicted": 113.52,
+      "zone_type": "industrial"
+    },
+    {
+      "actual": 10.4,
+      "predicted": 13.48,
+      "zone_type": "residential"
+    },
+    {
+      "actual": 98.35,
+      "predicted": 93.63,
+      "zone_type": "market"
+    },
+    {
+      "actual": 82.39,
+      "predicted": 73.35,
+      "zone_type": "commercial"
+    },
+    {
+      "actual": 22.39,
+      "predicted": 27.65,
+      "zone_type": "market"
+    },
+    {
+      "actual": 80.63,
+      "predicted": 77.53,
+      "zone_type": "industrial"
+    },
+    {
+      "actual": 14.2,
+      "predicted": 20.27,
+      "zone_type": "mixed"
+    },
+    {
+      "actual": 56.78,
+      "predicted": 79.89,
+      "zone_type": "residential"
+    },
+    {
+      "actual": 45.37,
+      "predicted": 50.75,
+      "zone_type": "residential"
+    },
+    {
+      "actual": 46.6,
+      "predicted": 47.57,
+      "zone_type": "residential"
+    },
+    {
+      "actual": 59.24,
+      "predicted": 64.87,
+      "zone_type": "residential"
+    },
+    {
+      "actual": 132.51,
+      "predicted": 144.13,
+      "zone_type": "mixed"
+    },
+    {
+      "actual": 64.38,
+      "predicted": 82.98,
+      "zone_type": "institutional"
+    },
+    {
+      "actual": 6.19,
+      "predicted": 7.13,
+      "zone_type": "institutional"
+    },
+    {
+      "actual": 66.95,
+      "predicted": 57.2,
+      "zone_type": "commercial"
+    },
+    {
+      "actual": 16.97,
+      "predicted": 17.93,
+      "zone_type": "institutional"
+    },
+    {
+      "actual": 51.44,
+      "predicted": 47.04,
+      "zone_type": "commercial"
+    },
+    {
+      "actual": 63.16,
+      "predicted": 65.22,
+      "zone_type": "commercial"
+    },
+    {
+      "actual": 10.97,
+      "predicted": 14.68,
+      "zone_type": "residential"
+    },
+    {
+      "actual": 73.53,
+      "predicted": 83.1,
+      "zone_type": "institutional"
+    },
+    {
+      "actual": 88.86,
+      "predicted": 80.0,
+      "zone_type": "commercial"
+    },
+    {
+      "actual": 61.54,
+      "predicted": 74.56,
+      "zone_type": "institutional"
+    },
+    {
+      "actual": 118.88,
+      "predicted": 106.16,
+      "zone_type": "commercial"
+    },
+    {
+      "actual": 44.96,
+      "predicted": 56.36,
+      "zone_type": "commercial"
+    },
+    {
+      "actual": 51.03,
+      "predicted": 71.09,
+      "zone_type": "mixed"
+    },
+    {
+      "actual": 23.92,
+      "predicted": 20.33,
+      "zone_type": "institutional"
+    },
+    {
+      "actual": 31.6,
+      "predicted": 35.21,
+      "zone_type": "commercial"
+    },
+    {
+      "actual": 106.03,
+      "predicted": 101.69,
+      "zone_type": "residential"
+    },
+    {
+      "actual": 127.97,
+      "predicted": 133.04,
+      "zone_type": "market"
+    },
+    {
+      "actual": 77.35,
+      "predicted": 73.1,
+      "zone_type": "residential"
+    },
+    {
+      "actual": 77.92,
+      "predicted": 79.14,
+      "zone_type": "institutional"
+    },
+    {
+      "actual": 106.31,
+      "predicted": 131.02,
+      "zone_type": "residential"
+    },
+    {
+      "actual": 76.94,
+      "predicted": 64.88,
+      "zone_type": "commercial"
+    },
+    {
+      "actual": 106.83,
+      "predicted": 123.2,
+      "zone_type": "residential"
+    },
+    {
+      "actual": 101.06,
+      "predicted": 164.47,
+      "zone_type": "market"
+    },
+    {
+      "actual": 47.53,
+      "predicted": 41.08,
+      "zone_type": "industrial"
+    },
+    {
+      "actual": 44.18,
+      "predicted": 45.8,
+      "zone_type": "market"
+    },
+    {
+      "actual": 17.02,
+      "predicted": 19.33,
+      "zone_type": "residential"
+    },
+    {
+      "actual": 114.24,
+      "predicted": 114.59,
+      "zone_type": "residential"
+    },
+    {
+      "actual": 40.69,
+      "predicted": 64.9,
+      "zone_type": "institutional"
+    },
+    {
+      "actual": 80.17,
+      "predicted": 73.47,
+      "zone_type": "market"
+    },
+    {
+      "actual": 66.28,
+      "predicted": 97.22,
+      "zone_type": "commercial"
+    },
+    {
+      "actual": 101.07,
+      "predicted": 109.82,
+      "zone_type": "residential"
+    },
+    {
+      "actual": 50.97,
+      "predicted": 51.33,
+      "zone_type": "residential"
+    },
+    {
+      "actual": 24.32,
+      "predicted": 23.89,
+      "zone_type": "residential"
+    },
+    {
+      "actual": 59.52,
+      "predicted": 68.6,
+      "zone_type": "institutional"
+    },
+    {
+      "actual": 91.65,
+      "predicted": 94.37,
+      "zone_type": "residential"
+    },
+    {
+      "actual": 45.22,
+      "predicted": 45.08,
+      "zone_type": "commercial"
+    },
+    {
+      "actual": 30.92,
+      "predicted": 29.56,
+      "zone_type": "commercial"
+    },
+    {
+      "actual": 113.02,
+      "predicted": 100.66,
+      "zone_type": "commercial"
+    },
+    {
+      "actual": 98.79,
+      "predicted": 98.85,
+      "zone_type": "commercial"
+    },
+    {
+      "actual": 42.6,
+      "predicted": 44.9,
+      "zone_type": "mixed"
+    },
+    {
+      "actual": 36.76,
+      "predicted": 36.96,
+      "zone_type": "commercial"
+    },
+    {
+      "actual": 91.42,
+      "predicted": 62.27,
+      "zone_type": "commercial"
+    },
+    {
+      "actual": 164.59,
+      "predicted": 140.31,
+      "zone_type": "commercial"
+    },
+    {
+      "actual": 75.82,
+      "predicted": 107.26,
+      "zone_type": "industrial"
+    },
+    {
+      "actual": 140.49,
+      "predicted": 109.89,
+      "zone_type": "institutional"
+    },
+    {
+      "actual": 52.11,
+      "predicted": 49.37,
+      "zone_type": "residential"
+    },
+    {
+      "actual": 44.15,
+      "predicted": 44.9,
+      "zone_type": "residential"
+    },
+    {
+      "actual": 66.08,
+      "predicted": 82.38,
+      "zone_type": "mixed"
+    },
+    {
+      "actual": 66.01,
+      "predicted": 60.33,
+      "zone_type": "commercial"
+    },
+    {
+      "actual": 89.95,
+      "predicted": 78.3,
+      "zone_type": "commercial"
+    },
+    {
+      "actual": 35.62,
+      "predicted": 35.87,
+      "zone_type": "commercial"
+    },
+    {
+      "actual": 58.15,
+      "predicted": 65.61,
+      "zone_type": "residential"
+    },
+    {
+      "actual": 5.15,
+      "predicted": 7.21,
+      "zone_type": "institutional"
+    },
+    {
+      "actual": 90.98,
+      "predicted": 104.79,
+      "zone_type": "market"
+    },
+    {
+      "actual": 155.79,
+      "predicted": 143.06,
+      "zone_type": "market"
+    },
+    {
+      "actual": 33.4,
+      "predicted": 39.98,
+      "zone_type": "commercial"
+    },
+    {
+      "actual": 45.07,
+      "predicted": 56.52,
+      "zone_type": "institutional"
+    },
+    {
+      "actual": 39.09,
+      "predicted": 38.98,
+      "zone_type": "commercial"
+    },
+    {
+      "actual": 17.73,
+      "predicted": 17.2,
+      "zone_type": "residential"
+    },
+    {
+      "actual": 26.75,
+      "predicted": 27.68,
+      "zone_type": "residential"
+    },
+    {
+      "actual": 13.94,
+      "predicted": 15.3,
+      "zone_type": "residential"
+    },
+    {
+      "actual": 44.69,
+      "predicted": 48.6,
+      "zone_type": "residential"
+    },
+    {
+      "actual": 40.32,
+      "predicted": 38.92,
+      "zone_type": "commercial"
+    },
+    {
+      "actual": 50.64,
+      "predicted": 55.96,
+      "zone_type": "residential"
+    },
+    {
+      "actual": 58.49,
+      "predicted": 74.28,
+      "zone_type": "commercial"
+    },
+    {
+      "actual": 85.52,
+      "predicted": 73.36,
+      "zone_type": "commercial"
+    },
+    {
+      "actual": 44.3,
+      "predicted": 46.74,
+      "zone_type": "market"
+    },
+    {
+      "actual": 66.31,
+      "predicted": 65.52,
+      "zone_type": "mixed"
+    },
+    {
+      "actual": 88.97,
+      "predicted": 74.47,
+      "zone_type": "commercial"
+    },
+    {
+      "actual": 24.03,
+      "predicted": 31.9,
+      "zone_type": "residential"
+    },
+    {
+      "actual": 37.96,
+      "predicted": 35.79,
+      "zone_type": "commercial"
+    },
+    {
+      "actual": 36.18,
+      "predicted": 32.21,
+      "zone_type": "mixed"
+    },
+    {
+      "actual": 57.07,
+      "predicted": 58.15,
+      "zone_type": "commercial"
+    },
+    {
+      "actual": 87.38,
+      "predicted": 77.83,
+      "zone_type": "commercial"
+    },
+    {
+      "actual": 126.79,
+      "predicted": 129.17,
+      "zone_type": "residential"
+    },
+    {
+      "actual": 14.66,
+      "predicted": 20.52,
+      "zone_type": "industrial"
+    },
+    {
+      "actual": 9.33,
+      "predicted": 10.25,
+      "zone_type": "commercial"
+    },
+    {
+      "actual": 25.01,
+      "predicted": 25.19,
+      "zone_type": "commercial"
+    },
+    {
+      "actual": 72.52,
+      "predicted": 78.23,
+      "zone_type": "residential"
+    },
+    {
+      "actual": 71.53,
+      "predicted": 67.96,
+      "zone_type": "commercial"
+    },
+    {
+      "actual": 87.47,
+      "predicted": 88.28,
+      "zone_type": "industrial"
+    },
+    {
+      "actual": 30.9,
+      "predicted": 34.41,
+      "zone_type": "commercial"
+    },
+    {
+      "actual": 68.91,
+      "predicted": 81.11,
+      "zone_type": "commercial"
+    },
+    {
+      "actual": 9.47,
+      "predicted": 8.34,
+      "zone_type": "industrial"
+    },
+    {
+      "actual": 56.7,
+      "predicted": 79.52,
+      "zone_type": "residential"
+    },
+    {
+      "actual": 34.91,
+      "predicted": 29.22,
+      "zone_type": "commercial"
+    },
+    {
+      "actual": 164.5,
+      "predicted": 158.61,
+      "zone_type": "industrial"
+    },
+    {
+      "actual": 18.93,
+      "predicted": 20.19,
+      "zone_type": "residential"
+    },
+    {
+      "actual": 35.78,
+      "predicted": 36.71,
+      "zone_type": "industrial"
+    },
+    {
+      "actual": 58.04,
+      "predicted": 60.69,
+      "zone_type": "institutional"
+    },
+    {
+      "actual": 19.36,
+      "predicted": 29.24,
+      "zone_type": "market"
+    },
+    {
+      "actual": 52.38,
+      "predicted": 35.76,
+      "zone_type": "industrial"
+    },
+    {
+      "actual": 50.89,
+      "predicted": 67.42,
+      "zone_type": "institutional"
+    },
+    {
+      "actual": 58.49,
+      "predicted": 40.37,
+      "zone_type": "industrial"
+    },
+    {
+      "actual": 10.61,
+      "predicted": 16.61,
+      "zone_type": "industrial"
+    },
+    {
+      "actual": 55.35,
+      "predicted": 72.07,
+      "zone_type": "commercial"
+    },
+    {
+      "actual": 74.7,
+      "predicted": 62.01,
+      "zone_type": "residential"
+    },
+    {
+      "actual": 76.83,
+      "predicted": 84.24,
+      "zone_type": "commercial"
+    },
+    {
+      "actual": 28.7,
+      "predicted": 29.36,
+      "zone_type": "commercial"
+    },
+    {
+      "actual": 184.2,
+      "predicted": 175.69,
+      "zone_type": "commercial"
+    },
+    {
+      "actual": 38.59,
+      "predicted": 37.07,
+      "zone_type": "residential"
+    },
+    {
+      "actual": 64.52,
+      "predicted": 62.85,
+      "zone_type": "commercial"
+    },
+    {
+      "actual": 140.67,
+      "predicted": 148.17,
+      "zone_type": "industrial"
+    },
+    {
+      "actual": 105.56,
+      "predicted": 102.03,
+      "zone_type": "institutional"
+    },
+    {
+      "actual": 170.89,
+      "predicted": 194.56,
+      "zone_type": "market"
+    },
+    {
+      "actual": 35.07,
+      "predicted": 34.3,
+      "zone_type": "commercial"
+    },
+    {
+      "actual": 16.96,
+      "predicted": 15.55,
+      "zone_type": "industrial"
+    },
+    {
+      "actual": 56.57,
+      "predicted": 83.46,
+      "zone_type": "institutional"
+    },
+    {
+      "actual": 32.93,
+      "predicted": 43.08,
+      "zone_type": "residential"
+    },
+    {
+      "actual": 49.64,
+      "predicted": 57.15,
+      "zone_type": "commercial"
+    },
+    {
+      "actual": 54.26,
+      "predicted": 82.25,
+      "zone_type": "residential"
+    },
+    {
+      "actual": 23.7,
+      "predicted": 24.69,
+      "zone_type": "institutional"
+    },
+    {
+      "actual": 18.74,
+      "predicted": 25.0,
+      "zone_type": "residential"
+    },
+    {
+      "actual": 68.03,
+      "predicted": 73.96,
+      "zone_type": "residential"
+    },
+    {
+      "actual": 121.14,
+      "predicted": 111.38,
+      "zone_type": "market"
+    },
+    {
+      "actual": 53.33,
+      "predicted": 72.86,
+      "zone_type": "mixed"
+    },
+    {
+      "actual": 70.65,
+      "predicted": 71.56,
+      "zone_type": "commercial"
+    },
+    {
+      "actual": 43.75,
+      "predicted": 58.44,
+      "zone_type": "residential"
+    },
+    {
+      "actual": 40.14,
+      "predicted": 34.92,
+      "zone_type": "mixed"
+    },
+    {
+      "actual": 26.2,
+      "predicted": 22.61,
+      "zone_type": "residential"
+    },
+    {
+      "actual": 78.0,
+      "predicted": 64.94,
+      "zone_type": "mixed"
+    },
+    {
+      "actual": 130.48,
+      "predicted": 124.7,
+      "zone_type": "mixed"
+    },
+    {
+      "actual": 57.64,
+      "predicted": 74.98,
+      "zone_type": "commercial"
+    },
+    {
+      "actual": 37.14,
+      "predicted": 43.44,
+      "zone_type": "industrial"
+    },
+    {
+      "actual": 32.2,
+      "predicted": 29.17,
+      "zone_type": "residential"
+    },
+    {
+      "actual": 32.39,
+      "predicted": 34.49,
+      "zone_type": "residential"
+    },
+    {
+      "actual": 22.78,
+      "predicted": 29.72,
+      "zone_type": "market"
+    },
+    {
+      "actual": 94.0,
+      "predicted": 108.96,
+      "zone_type": "institutional"
+    },
+    {
+      "actual": 10.76,
+      "predicted": 11.96,
+      "zone_type": "commercial"
+    },
+    {
+      "actual": 23.18,
+      "predicted": 26.65,
+      "zone_type": "commercial"
+    },
+    {
+      "actual": 118.37,
+      "predicted": 131.86,
+      "zone_type": "residential"
+    },
+    {
+      "actual": 46.41,
+      "predicted": 47.52,
+      "zone_type": "residential"
+    },
+    {
+      "actual": 32.85,
+      "predicted": 30.66,
+      "zone_type": "commercial"
+    },
+    {
+      "actual": 109.14,
+      "predicted": 114.71,
+      "zone_type": "industrial"
+    },
+    {
+      "actual": 36.06,
+      "predicted": 61.38,
+      "zone_type": "institutional"
+    },
+    {
+      "actual": 13.49,
+      "predicted": 12.22,
+      "zone_type": "residential"
+    },
+    {
+      "actual": 60.01,
+      "predicted": 83.38,
+      "zone_type": "residential"
+    },
+    {
+      "actual": 99.27,
+      "predicted": 89.32,
+      "zone_type": "market"
+    },
+    {
+      "actual": 27.43,
+      "predicted": 28.83,
+      "zone_type": "industrial"
+    },
+    {
+      "actual": 24.05,
+      "predicted": 25.11,
+      "zone_type": "industrial"
+    },
+    {
+      "actual": 36.15,
+      "predicted": 42.48,
+      "zone_type": "commercial"
+    },
+    {
+      "actual": 54.01,
+      "predicted": 52.04,
+      "zone_type": "residential"
+    },
+    {
+      "actual": 53.18,
+      "predicted": 51.92,
+      "zone_type": "industrial"
+    },
+    {
+      "actual": 47.42,
+      "predicted": 50.31,
+      "zone_type": "residential"
+    },
+    {
+      "actual": 25.08,
+      "predicted": 32.82,
+      "zone_type": "institutional"
+    },
+    {
+      "actual": 144.86,
+      "predicted": 137.33,
+      "zone_type": "residential"
+    },
+    {
+      "actual": 13.39,
+      "predicted": 16.66,
+      "zone_type": "industrial"
+    },
+    {
+      "actual": 60.47,
+      "predicted": 68.31,
+      "zone_type": "market"
+    },
+    {
+      "actual": 91.42,
+      "predicted": 101.89,
+      "zone_type": "residential"
+    },
+    {
+      "actual": 51.78,
+      "predicted": 70.47,
+      "zone_type": "commercial"
+    },
+    {
+      "actual": 40.91,
+      "predicted": 36.55,
+      "zone_type": "institutional"
+    },
+    {
+      "actual": 136.59,
+      "predicted": 179.11,
+      "zone_type": "mixed"
+    },
+    {
+      "actual": 153.11,
+      "predicted": 151.26,
+      "zone_type": "commercial"
+    },
+    {
+      "actual": 85.0,
+      "predicted": 86.59,
+      "zone_type": "commercial"
+    },
+    {
+      "actual": 65.76,
+      "predicted": 77.15,
+      "zone_type": "commercial"
+    },
+    {
+      "actual": 49.63,
+      "predicted": 63.63,
+      "zone_type": "institutional"
+    },
+    {
+      "actual": 20.25,
+      "predicted": 35.3,
+      "zone_type": "commercial"
+    },
+    {
+      "actual": 97.28,
+      "predicted": 139.79,
+      "zone_type": "industrial"
+    },
+    {
+      "actual": 93.71,
+      "predicted": 101.5,
+      "zone_type": "commercial"
+    },
+    {
+      "actual": 73.78,
+      "predicted": 83.34,
+      "zone_type": "market"
+    },
+    {
+      "actual": 15.36,
+      "predicted": 20.92,
+      "zone_type": "commercial"
+    },
+    {
+      "actual": 45.65,
+      "predicted": 50.81,
+      "zone_type": "industrial"
+    },
+    {
+      "actual": 41.82,
+      "predicted": 54.46,
+      "zone_type": "residential"
+    },
+    {
+      "actual": 118.96,
+      "predicted": 133.95,
+      "zone_type": "market"
+    },
+    {
+      "actual": 45.31,
+      "predicted": 50.95,
+      "zone_type": "residential"
+    },
+    {
+      "actual": 145.4,
+      "predicted": 126.36,
+      "zone_type": "residential"
+    },
+    {
+      "actual": 126.11,
+      "predicted": 135.31,
+      "zone_type": "commercial"
+    },
+    {
+      "actual": 54.34,
+      "predicted": 55.02,
+      "zone_type": "institutional"
+    },
+    {
+      "actual": 17.78,
+      "predicted": 27.01,
+      "zone_type": "mixed"
+    },
+    {
+      "actual": 128.27,
+      "predicted": 105.39,
+      "zone_type": "mixed"
+    },
+    {
+      "actual": 142.86,
+      "predicted": 144.52,
+      "zone_type": "market"
+    },
+    {
+      "actual": 113.11,
+      "predicted": 134.25,
+      "zone_type": "mixed"
+    },
+    {
+      "actual": 28.37,
+      "predicted": 25.96,
+      "zone_type": "commercial"
+    },
+    {
+      "actual": 108.29,
+      "predicted": 132.91,
+      "zone_type": "market"
+    },
+    {
+      "actual": 56.88,
+      "predicted": 58.35,
+      "zone_type": "institutional"
+    },
+    {
+      "actual": 71.87,
+      "predicted": 73.66,
+      "zone_type": "commercial"
+    },
+    {
+      "actual": 92.23,
+      "predicted": 73.42,
+      "zone_type": "residential"
+    },
+    {
+      "actual": 126.02,
+      "predicted": 106.19,
+      "zone_type": "residential"
+    },
+    {
+      "actual": 76.19,
+      "predicted": 91.78,
+      "zone_type": "mixed"
+    },
+    {
+      "actual": 40.05,
+      "predicted": 44.15,
+      "zone_type": "residential"
+    },
+    {
+      "actual": 166.42,
+      "predicted": 139.25,
+      "zone_type": "industrial"
+    },
+    {
+      "actual": 75.21,
+      "predicted": 69.09,
+      "zone_type": "commercial"
+    },
+    {
+      "actual": 86.49,
+      "predicted": 88.77,
+      "zone_type": "commercial"
+    },
+    {
+      "actual": 68.81,
+      "predicted": 69.95,
+      "zone_type": "commercial"
+    },
+    {
+      "actual": 58.24,
+      "predicted": 60.08,
+      "zone_type": "market"
+    },
+    {
+      "actual": 58.09,
+      "predicted": 51.91,
+      "zone_type": "residential"
+    },
+    {
+      "actual": 20.9,
+      "predicted": 18.94,
+      "zone_type": "residential"
+    },
+    {
+      "actual": 6.92,
+      "predicted": 8.92,
+      "zone_type": "institutional"
+    },
+    {
+      "actual": 101.44,
+      "predicted": 135.49,
+      "zone_type": "market"
+    },
+    {
+      "actual": 18.36,
+      "predicted": 21.41,
+      "zone_type": "industrial"
+    },
+    {
+      "actual": 81.79,
+      "predicted": 95.96,
+      "zone_type": "mixed"
+    },
+    {
+      "actual": 104.97,
+      "predicted": 130.17,
+      "zone_type": "market"
+    },
+    {
+      "actual": 61.68,
+      "predicted": 61.88,
+      "zone_type": "mixed"
+    }
+  ],
+  "residual_histogram": [
+    {
+      "bin_start": -91.03,
+      "bin_end": -82.75,
+      "count": 1
+    },
+    {
+      "bin_start": -82.75,
+      "bin_end": -74.48,
+      "count": 2
+    },
+    {
+      "bin_start": -74.48,
+      "bin_end": -66.21,
+      "count": 3
+    },
+    {
+      "bin_start": -66.21,
+      "bin_end": -57.94,
+      "count": 5
+    },
+    {
+      "bin_start": -57.94,
+      "bin_end": -49.67,
+      "count": 15
+    },
+    {
+      "bin_start": -49.67,
+      "bin_end": -41.39,
+      "count": 37
+    },
+    {
+      "bin_start": -41.39,
+      "bin_end": -33.12,
+      "count": 58
+    },
+    {
+      "bin_start": -33.12,
+      "bin_end": -24.85,
+      "count": 190
+    },
+    {
+      "bin_start": -24.85,
+      "bin_end": -16.58,
+      "count": 424
+    },
+    {
+      "bin_start": -16.58,
+      "bin_end": -8.31,
+      "count": 1177
+    },
+    {
+      "bin_start": -8.31,
+      "bin_end": -0.03,
+      "count": 2839
+    },
+    {
+      "bin_start": -0.03,
+      "bin_end": 8.24,
+      "count": 1628
+    },
+    {
+      "bin_start": 8.24,
+      "bin_end": 16.51,
+      "count": 488
+    },
+    {
+      "bin_start": 16.51,
+      "bin_end": 24.78,
+      "count": 173
+    },
+    {
+      "bin_start": 24.78,
+      "bin_end": 33.05,
+      "count": 82
+    },
+    {
+      "bin_start": 33.05,
+      "bin_end": 41.33,
+      "count": 40
+    },
+    {
+      "bin_start": 41.33,
+      "bin_end": 49.6,
+      "count": 16
+    },
+    {
+      "bin_start": 49.6,
+      "bin_end": 57.87,
+      "count": 8
+    },
+    {
+      "bin_start": 57.87,
+      "bin_end": 66.14,
+      "count": 7
+    },
+    {
+      "bin_start": 66.14,
+      "bin_end": 74.41,
+      "count": 3
+    },
+    {
+      "bin_start": 74.41,
+      "bin_end": 82.69,
+      "count": 1
+    },
+    {
+      "bin_start": 82.69,
+      "bin_end": 90.96,
+      "count": 0
+    },
+    {
+      "bin_start": 90.96,
+      "bin_end": 99.23,
+      "count": 2
+    },
+    {
+      "bin_start": 99.23,
+      "bin_end": 107.5,
+      "count": 0
+    },
+    {
+      "bin_start": 107.5,
+      "bin_end": 115.77,
+      "count": 0
+    },
+    {
+      "bin_start": 115.77,
+      "bin_end": 124.05,
+      "count": 0
+    },
+    {
+      "bin_start": 124.05,
+      "bin_end": 132.32,
+      "count": 0
+    },
+    {
+      "bin_start": 132.32,
+      "bin_end": 140.59,
+      "count": 0
+    },
+    {
+      "bin_start": 140.59,
+      "bin_end": 148.86,
+      "count": 0
+    },
+    {
+      "bin_start": 148.86,
+      "bin_end": 157.13,
+      "count": 1
+    }
+  ],
+  "preprocessing": {
+    "raw_rows": 43888,
+    "duplicates_removed": 88,
+    "missing_readings": 558,
+    "spikes_removed": 144,
+    "clean_rows": 43800
+  }
+}

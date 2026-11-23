@@ -1,0 +1,223 @@
+{
+  "selected_model": "gradient_boosting",
+  "target": "waste_kg",
+  "trained_at": "2026-12-20T14:30:35+00:00",
+  "data_end_date": "2026-12-19",
+  "test_start_date": "2026-10-21",
+  "train_rows": 34920,
+  "test_rows": 7200,
+  "features": [
+    "zone_type",
+    "waste_type",
+    "capacity_kg",
+    "population_density",
+    "day_of_week",
+    "is_weekend",
+    "month",
+    "doy_sin",
+    "doy_cos",
+    "is_holiday",
+    "is_festival_season",
+    "local_event",
+    "temperature_c",
+    "rainfall_mm",
+    "lag_1",
+    "lag_2",
+    "lag_7",
+    "lag_14",
+    "roll_mean_7",
+    "roll_std_7",
+    "roll_mean_28",
+    "ewm_7",
+    "same_weekday_mean_4",
+    "lag_1_pct_capacity"
+  ],
+  "test_metrics": {
+    "mae": 8.877,
+    "rmse": 13.075,
+    "r2": 0.9068,
+    "mape": 15.49,
+    "wmape": 13.72,
+    "kind": "model",
+    "train_seconds": 2.5
+  },
+  "model_comparison": {
+    "naive_last_week": {
+      "mae": 11.625,
+      "rmse": 17.964,
+      "r2": 0.824,
+      "mape": 19.39,
+      "wmape": 17.97,
+      "kind": "baseline"
+    },
+    "naive_7day_mean": {
+      "mae": 12.65,
+      "rmse": 18.88,
+      "r2": 0.8056,
+      "mape": 26.02,
+      "wmape": 19.56,
+      "kind": "baseline"
+    },
+    "ridge_regression": {
+      "mae": 9.349,
+      "rmse": 13.805,
+      "r2": 0.8961,
+      "mape": 17.0,
+      "wmape": 14.45,
+      "kind": "model",
+      "train_seconds": 0.0
+    },
+    "random_forest": {
+      "mae": 9.255,
+      "rmse": 13.595,
+      "r2": 0.8992,
+      "mape": 16.76,
+      "wmape": 14.31,
+      "kind": "model",
+      "train_seconds": 7.1
+    },
+    "gradient_boosting": {
+      "mae": 8.877,
+      "rmse": 13.075,
+      "r2": 0.9068,
+      "mape": 15.49,
+      "wmape": 13.72,
+      "kind": "model",
+      "train_seconds": 2.5
+    }
+  },
+  "feature_importance": [
+    {
+      "feature": "same_weekday_mean_4",
+      "importance": 15.4325,
+      "std": 0.1783
+    },
+    {
+      "feature": "roll_mean_7",
+      "importance": 4.2544,
+      "std": 0.0648
+    },
+    {
+      "feature": "lag_1",
+      "importance": 1.487,
+      "std": 0.0255
+    },
+    {
+      "feature": "day_of_week",
+      "importance": 1.2161,
+      "std": 0.0562
+    },
+    {
+      "feature": "ewm_7",
+      "importance": 0.939,
+      "std": 0.0273
+    },
+    {
+      "feature": "local_event",
+      "importance": 0.7434,
+      "std": 0.0527
+    },
+    {
+      "feature": "zone_type",
+      "importance": 0.6899,
+      "std": 0.0385
+    },
+    {
+      "feature": "is_holiday",
+      "importance": 0.5157,
+      "std": 0.0448
+    },
+    {
+      "feature": "capacity_kg",
+      "importance": 0.4579,
+      "std": 0.0142
+    },
+    {
+      "feature": "lag_7",
+      "importance": 0.4138,
+      "std": 0.023
+    },
+    {
+      "feature": "is_festival_season",
+      "importance": 0.2866,
+      "std": 0.0378
+    },
+    {
+      "feature": "roll_std_7",
+      "importance": 0.2558,
+      "std": 0.0159
+    },
+    {
+      "feature": "roll_mean_28",
+      "importance": 0.2455,
+      "std": 0.022
+    },
+    {
+      "feature": "population_density",
+      "importance": 0.2037,
+      "std": 0.0141
+    },
+    {
+      "feature": "lag_14",
+      "importance": 0.184,
+      "std": 0.0194
+    },
+    {
+      "feature": "lag_2",
+      "importance": 0.117,
+      "std": 0.0169
+    },
+    {
+      "feature": "lag_1_pct_capacity",
+      "importance": 0.1056,
+      "std": 0.0127
+    },
+    {
+      "feature": "rainfall_mm",
+      "importance": 0.0207,
+      "std": 0.018
+    },
+    {
+      "feature": "waste_type",
+      "importance": 0.0022,
+      "std": 0.007
+    },
+    {
+      "feature": "doy_cos",
+      "importance": 0.0019,
+      "std": 0.005
+    },
+    {
+      "feature": "doy_sin",
+      "importance": 0.0006,
+      "std": 0.002
+    },
+    {
+      "feature": "is_weekend",
+      "importance": 0.0,
+      "std": 0.0
+    },
+    {
+      "feature": "month",
+      "importance": 0.0,
+      "std": 0.0
+    },
+    {
+      "feature": "temperature_c",
+      "importance": -0.0174,
+      "std": 0.0086
+    }
+  ],
+  "overflow_alerts": {
+    "precision": 0.7975,
+    "recall": 0.878,
+    "f1": 0.8358,
+    "confusion": {
+      "tp": 504,
+      "fp": 128,
+      "fn": 70,
+      "tn": 6459
+    },
+    "actual_overflows": 574
+  }
+}
