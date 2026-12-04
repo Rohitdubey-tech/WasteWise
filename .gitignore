@@ -10,3 +10,7 @@ dist/
 .vite/
 backend/.env
 *.log
+.wastewise_secret
+cache/
+backend/.wastewise_secret
+backend/cache/
