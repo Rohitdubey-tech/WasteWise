@@ -83,3 +83,25 @@ if __name__ == "__main__":
     data, rep = load_clean_dataset()
     print(rep)
     print(data.head())
+
+
+def load_from_database(database_url: str) -> tuple[pd.DataFrame, dict]:
+    """Load already-cleaned readings plus bin/zone attributes from the app database.
+
+    Used for retraining from live data (including readings ingested by sensors).
+    """
+    from sqlalchemy import create_engine
+
+    engine = create_engine(database_url)
+    with engine.connect() as conn:
+        readings = pd.read_sql("SELECT * FROM readings", conn, parse_dates=["date"])
+        bins = pd.read_sql("SELECT bin_id, waste_type, capacity_kg FROM bins", conn)
+        zones = pd.read_sql("SELECT zone_id, zone_type, population_density FROM zones", conn)
+    engine.dispose()
+    readings = readings.drop(columns=["id"], errors="ignore")
+    readings = readings.drop_duplicates(subset=["bin_id", "date"]).sort_values(["bin_id", "date"])
+    for col in ("collected", "overflow", "is_holiday", "is_festival_season", "local_event", "sensor_fault"):
+        if col in readings:
+            readings[col] = readings[col].astype(bool)
+    data = attach_metadata(readings.reset_index(drop=True), bins, zones)
+    return data, {"source": "database", "clean_rows": len(data)}
