@@ -20,8 +20,43 @@ CORS_ORIGINS = [
 ]
 SEED_ON_STARTUP = os.getenv("SEED_ON_STARTUP", "true").lower() == "true"
 
+# Authentication. Set WASTEWISE_SECRET in production; AUTH_ENABLED=false turns
+# sign-in off for quick local experiments.
+AUTH_ENABLED = os.getenv("AUTH_ENABLED", "true").lower() == "true"
+SECRET_KEY = os.getenv("WASTEWISE_SECRET", "")
+TOKEN_HOURS = int(os.getenv("TOKEN_HOURS", "12"))
+
+# Model operations: retrain every N hours from the database (0 = only on demand).
+RETRAIN_EVERY_HOURS = float(os.getenv("RETRAIN_EVERY_HOURS", "0"))
+
+# Alert delivery (both optional). Email via SMTP; any webhook (Slack, Teams, an
+# SMS gateway) receives a JSON POST.
+SMTP_HOST = os.getenv("SMTP_HOST", "")
+SMTP_PORT = int(os.getenv("SMTP_PORT", "587"))
+SMTP_USER = os.getenv("SMTP_USER", "")
+SMTP_PASSWORD = os.getenv("SMTP_PASSWORD", "")
+ALERT_EMAIL_FROM = os.getenv("ALERT_EMAIL_FROM", "")
+ALERT_EMAIL_TO = [a.strip() for a in os.getenv("ALERT_EMAIL_TO", "").split(",") if a.strip()]
+ALERT_WEBHOOK_URL = os.getenv("ALERT_WEBHOOK_URL", "")
+
+# Weather for forecast days: "openmeteo" (live forecast, falls back to recent
+# weather) or "off" (recent weather only, used by tests).
+WEATHER_PROVIDER = os.getenv("WEATHER_PROVIDER", "openmeteo").lower()
+
 # Route-planning defaults.
 TRUCK_CAPACITY_KG = float(os.getenv("TRUCK_CAPACITY_KG", "6000"))
 ROAD_DISTANCE_FACTOR = 1.3  # straight-line km -> approximate road km
 TRUCK_FUEL_L_PER_KM = 0.35
+AVG_SPEED_KMH = float(os.getenv("AVG_SPEED_KMH", "22"))  # city driving incl. traffic
+SERVICE_MINUTES_PER_STOP = 4
+
+# Road distances: "osrm" (falls back to straight-line if unreachable) or "straight".
+ROUTING_PROVIDER = os.getenv("ROUTING_PROVIDER", "osrm").lower()
+OSRM_URL = os.getenv("OSRM_URL", "https://router.project-osrm.org").rstrip("/")
+
+# Collection depots; trucks are spread across them.
+DEPOTS = [
+    {"name": "Central Depot", "lat": 12.9530, "lon": 77.5800},
+    {"name": "North Transfer Station", "lat": 13.0010, "lon": 77.6030},
+]
 DIESEL_CO2_KG_PER_L = 2.68
