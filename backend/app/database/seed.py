@@ -6,7 +6,7 @@ import logging
 import pandas as pd
 from sqlalchemy import func, select
 
-from app.database.session import Base, SessionLocal, engine
+from app.database.session import SessionLocal, engine
 from app.models import Bin, Reading, Zone
 
 log = logging.getLogger("wastewise.seed")
@@ -19,7 +19,34 @@ READING_COLUMNS = [
 
 
 def init_db() -> None:
-    Base.metadata.create_all(bind=engine)
+    """Bring the schema up to date with Alembic migrations.
+
+    Databases created before migrations existed (tables present, no
+    alembic_version) are stamped at the first revision, then upgraded.
+    """
+    from alembic import command
+    from alembic.config import Config
+    from sqlalchemy import inspect
+
+    from app.config import BACKEND_DIR, DATABASE_URL
+
+    cfg = Config(str(BACKEND_DIR / "alembic.ini"))
+    cfg.set_main_option("script_location", str(BACKEND_DIR / "migrations"))
+    cfg.set_main_option("sqlalchemy.url", DATABASE_URL.replace("%", "%%"))
+    from sqlalchemy import text
+
+    tables = set(inspect(engine).get_table_names())
+    current = None
+    if "alembic_version" in tables:
+        with engine.connect() as conn:
+            current = conn.execute(text("SELECT version_num FROM alembic_version")).scalar()
+    # Tables created outside migrations (older versions used create_all):
+    # stamp the newest revision whose tables already exist, then upgrade.
+    if {"users", "collection_events"} <= tables and current in (None, "0001"):
+        command.stamp(cfg, "0002")
+    elif "zones" in tables and current is None:
+        command.stamp(cfg, "0001")
+    command.upgrade(cfg, "head")
 
 
 def seed_if_empty() -> bool:
