@@ -1,6 +1,8 @@
 from __future__ import annotations
 
-from datetime import date
+from datetime import date, datetime
+
+DateT = date  # alias for fields that are themselves called "date"
 from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field
@@ -75,6 +77,30 @@ class ReadingIn(BaseModel):
     local_event: bool = False
 
 
+class ActualOutcome(BaseModel):
+    waste_kg: float
+    fill_level_pct: float
+    overflow: bool
+    collected: bool
+    within_range: bool
+
+
+class WeatherInfo(BaseModel):
+    temperature_c: float
+    rainfall_mm: float
+    source: Literal["observed", "forecast", "recent"]
+
+
+class ForecastAccuracy(BaseModel):
+    bins_compared: int
+    mae_kg: float
+    wmape: float
+    within_range_pct: float
+    predicted_total_kg: float
+    actual_total_kg: float
+    overflows: dict
+
+
 class BinForecast(BaseModel):
     bin_id: str
     zone_id: str
@@ -87,16 +113,22 @@ class BinForecast(BaseModel):
     forecast_date: date
     current_fill_pct: float
     predicted_waste_kg: float
+    lower_kg: float
+    upper_kg: float
     predicted_fill_pct: float
     overflow_risk: float
     days_to_full: float | None
     status: BinStatus
     action: Literal["Collect today", "Collect within 24h", "Monitor", "No action"]
+    actual: ActualOutcome | None = None
 
 
 class ForecastSummary(BaseModel):
+    as_of: date
     forecast_date: date
     model_name: str
+    weather: WeatherInfo
+    accuracy: ForecastAccuracy | None = None
     total_predicted_kg: float
     bins_to_collect: int
     high_risk_bins: int
@@ -106,18 +138,25 @@ class ForecastSummary(BaseModel):
 class DailyForecastPoint(BaseModel):
     date: date
     predicted_waste_kg: float
-    cumulative_fill_pct: float
     lower_kg: float
     upper_kg: float
+    cumulative_fill_pct: float
+    scheduled_fill_pct: float
+    scheduled_pickup: bool
+    weather_source: str
+    actual_waste_kg: float | None = None
 
 
 class BinForecastSeries(BaseModel):
     bin_id: str
+    as_of: date
     capacity_kg: float
     current_fill_pct: float
+    collection_interval_days: int
     history: list[ReadingOut]
     forecast: list[DailyForecastPoint]
     days_until_full: int | None
+    days_until_full_with_schedule: int | None
 
 
 class WhatIfInput(BaseModel):
@@ -137,6 +176,8 @@ class WhatIfInput(BaseModel):
 
 class WhatIfOutput(BaseModel):
     predicted_waste_kg: float
+    lower_kg: float
+    upper_kg: float
     predicted_fill_pct_of_capacity: float
     model_name: str
     inputs_used: dict
@@ -144,6 +185,9 @@ class WhatIfOutput(BaseModel):
 
 class RouteStop(BaseModel):
     order: int
+    trip: int = 1
+    collected: bool = False
+    collected_by: str | None = None
     bin_id: str
     zone_name: str
     lat: float
@@ -155,8 +199,11 @@ class RouteStop(BaseModel):
 
 class TruckRoute(BaseModel):
     truck_id: int
+    depot: str
+    trips: int
     stops: list[RouteStop]
     distance_km: float
+    duration_min: int
     load_kg: float
     utilisation_pct: float
     path: list[tuple[float, float]]
@@ -166,6 +213,9 @@ class RoutePlan(BaseModel):
     forecast_date: date
     threshold_pct: float
     depot: dict
+    depots: list[dict]
+    solver: str
+    distance_source: str
     trucks: list[TruckRoute]
     bins_selected: int
     bins_total: int
@@ -208,3 +258,77 @@ class ModelMetrics(BaseModel):
     model_comparison: dict
     feature_importance: list[dict]
     overflow_alerts: dict
+
+
+# ---------------------------------------------------------------- auth & users
+Role = Literal["admin", "planner", "driver"]
+
+
+class LoginIn(BaseModel):
+    email: str
+    password: str
+
+
+class UserOut(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: int
+    email: str
+    name: str
+    role: Role
+    truck_id: int | None = None
+
+
+class TokenOut(BaseModel):
+    access_token: str
+    token_type: str = "bearer"
+    user: UserOut
+
+
+class UserCreate(BaseModel):
+    email: str = Field(min_length=3, max_length=120)
+    name: str = Field(min_length=1, max_length=80)
+    role: Role
+    password: str = Field(min_length=8, max_length=128)
+    truck_id: int | None = Field(None, ge=1, le=10)
+
+
+# ---------------------------------------------------------------- pickups
+class CollectionIn(BaseModel):
+    bin_id: str
+    date: date
+    truck_id: int | None = Field(None, ge=1, le=10)
+    note: str | None = Field(None, max_length=200)
+
+
+class CollectionOut(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: int
+    bin_id: str
+    date: date
+    truck_id: int | None
+    collected_at: datetime
+    user_name: str | None = None
+    note: str | None = None
+
+
+# ---------------------------------------------------------------- alerts & model ops
+class AlertOut(BaseModel):
+    id: str
+    kind: Literal["overflow_risk", "drift", "sensor"]
+    severity: Literal["critical", "warning", "info"]
+    title: str
+    detail: str
+    bin_id: str | None = None
+    date: DateT | None = None
+
+
+class AlertsOut(BaseModel):
+    forecast_date: date
+    alerts: list[AlertOut]
+    channels: dict
+
+
+class RetrainIn(BaseModel):
+    source: Literal["db", "csv"] = "db"
