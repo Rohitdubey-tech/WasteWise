@@ -21,13 +21,30 @@ def fill_status(fill_fraction: float) -> str:
     return "normal"
 
 
+# A day counts as "in" once this share of bins has reported for it. A single
+# early sensor reading must not move the whole city to a new day.
+COMPLETE_DAY_SHARE = 0.9
+
+
 def latest_date(db: Session):
-    return db.scalar(select(func.max(Reading.date)))
+    """The most recent day for which (nearly) every bin has a reading."""
+    n_bins = db.scalar(select(func.count()).select_from(Bin)) or 0
+    if not n_bins:
+        return db.scalar(select(func.max(Reading.date)))
+    need = max(1, int(n_bins * COMPLETE_DAY_SHARE))
+    day = db.scalar(
+        select(Reading.date)
+        .group_by(Reading.date)
+        .having(func.count(func.distinct(Reading.bin_id)) >= need)
+        .order_by(Reading.date.desc())
+        .limit(1)
+    )
+    return day or db.scalar(select(func.max(Reading.date)))
 
 
 def data_range(db: Session) -> tuple[date | None, date | None]:
-    """First and last day with readings."""
-    return db.execute(select(func.min(Reading.date), func.max(Reading.date))).one()
+    """First day with readings and the latest complete day."""
+    return db.scalar(select(func.min(Reading.date))), latest_date(db)
 
 
 def bins_frame(db: Session) -> pd.DataFrame:
