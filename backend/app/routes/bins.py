@@ -6,6 +6,7 @@ from sqlalchemy.orm import Session
 
 from app.database.session import get_db
 from app.routes.deps import as_of_date
+from app.security import STAFF
 from app.models import Bin, Reading
 from app.schemas.schemas import BinDetail, BinOut, ReadingIn, ReadingOut
 from app.services import prediction_service
@@ -54,7 +55,7 @@ def get_bin(
     return {**match, "history": [ReadingOut.model_validate(h) for h in reversed(history)]}
 
 
-@router.post("/readings", response_model=ReadingOut, status_code=201)
+@router.post("/readings", response_model=ReadingOut, status_code=201, dependencies=[Depends(STAFF)])
 def ingest_reading(payload: ReadingIn, db: Session = Depends(get_db)):
     """Ingest a daily reading from a bin sensor (upserts on bin + date)."""
     b = db.get(Bin, payload.bin_id)
