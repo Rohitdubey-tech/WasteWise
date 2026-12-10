@@ -1,25 +1,4 @@
-"""API smoke tests against a temporary SQLite database seeded from ml/datasets."""
-import os
-import sys
-from pathlib import Path
-
-import pytest
-
-TMP_DB = Path(__file__).parent / "test_wastewise.db"
-os.environ["DATABASE_URL"] = f"sqlite:///{TMP_DB}"
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-
-from fastapi.testclient import TestClient  # noqa: E402
-
-from main import app  # noqa: E402
-
-
-@pytest.fixture(scope="module")
-def client():
-    TMP_DB.unlink(missing_ok=True)
-    with TestClient(app) as c:
-        yield c
-    TMP_DB.unlink(missing_ok=True)
+"""API tests against a temporary SQLite database (fixtures in conftest.py)."""
 
 
 def test_health(client):
@@ -87,18 +66,21 @@ def test_model_endpoints(client):
     assert "overall" in e
 
 
-def test_ingest_reading(client):
-    before = client.get("/api/predictions").json()["forecast_date"]
+def test_ingest_single_reading_does_not_move_the_city_day(client):
+    """Regression: one early sensor reading used to shift every bin's forecast by a day."""
+    before = client.get("/api/predictions").json()
     r = client.post("/api/bins/readings", json={
-        "bin_id": "Z1-B01", "date": before, "waste_kg": 40.0, "fill_level_pct": 55.0})
+        "bin_id": "Z1-B01", "date": before["forecast_date"], "waste_kg": 40.0, "fill_level_pct": 55.0})
     assert r.status_code == 201
-    after = client.get("/api/predictions").json()["forecast_date"]
-    assert after > before
+    after = client.get("/api/predictions").json()
+    assert after["forecast_date"] == before["forecast_date"]
+    other = lambda d: next(f for f in d["forecasts"] if f["bin_id"] == "Z2-B01")["predicted_waste_kg"]
+    assert other(after) == other(before)
 
 
 def test_as_of_time_travel(client):
     data = client.get("/api/health").json()["data"]
-    assert data["last_day"] >= "2026-12-19"  # the ingestion test may add a later day
+    assert data["last_day"] == "2026-12-19"
     day = "2026-11-01"
 
     k = client.get("/api/analytics/summary", params={"as_of": day}).json()
