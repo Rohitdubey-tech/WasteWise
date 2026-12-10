@@ -5,7 +5,23 @@ import react from "@vitejs/plugin-react";
 // browser only talks to one origin.
 export default defineConfig({
   plugins: [react()],
-  build: { chunkSizeWarningLimit: 1200 },
+  build: {
+    rollupOptions: {
+      output: {
+        // Keep the big libraries in their own cacheable chunks.
+        manualChunks(id) {
+          if (id.includes("node_modules/recharts") || id.includes("node_modules/d3-")) return "charts";
+          if (id.includes("node_modules/leaflet") || id.includes("node_modules/react-leaflet")) return "maps";
+          if (id.includes("node_modules/react") || id.includes("node_modules/scheduler")) return "react";
+          return undefined;
+        },
+      },
+    },
+  },
+  test: {
+    environment: "jsdom",
+    setupFiles: ["./src/test/setup.js"],
+  },
   server: {
     port: 5190,
     proxy: {
