@@ -48,6 +48,9 @@ def _select(forecasts, threshold_pct, zone_id, risk_threshold):
     return pool, stops
 
 
+# Cost of 1 minute of imbalance (longest route) in metres of driving.
+BALANCE_WEIGHT = 120
+
 # ------------------------------------------------------------------ OR-Tools
 def _solve_ortools(km, n_depots, stops, n_trucks, trips, capacity, shift_hours, seconds):
     """Returns per-vehicle node lists (vehicle = truck x trip) and dropped stop indexes."""
@@ -81,6 +84,8 @@ def _solve_ortools(km, n_depots, stops, n_trucks, trips, capacity, shift_hours, 
     # Each trip gets an equal share of the shift (trips run back to back).
     per_trip = int(shift_hours * 60 / trips)
     routing.AddDimension(time_idx, 0, per_trip, True, "Time")
+    # Balance work across crews: penalise the longest route so every truck gets a share.
+    routing.GetDimensionOrDie("Time").SetGlobalSpanCostCoefficient(BALANCE_WEIGHT)
 
     for k in range(len(stops)):
         routing.AddDisjunction([manager.NodeToIndex(n_depots + k)], 10_000_000)
