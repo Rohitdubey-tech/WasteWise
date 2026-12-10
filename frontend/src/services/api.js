@@ -1,22 +1,43 @@
-// Thin client for the WasteWise FastAPI backend.
+// Client for the WasteWise FastAPI backend.
 const BASE = import.meta.env.VITE_API_URL || "";
+const TOKEN_KEY = "wastewise.token";
 
 // The day the whole app is viewing (YYYY-MM-DD), or null for the latest data.
-// Every data request carries it as ?as_of=…; model info and what-if don't need it.
+// Every data request carries it as ?as_of=…; model info, auth and what-if don't need it.
 let asOf = null;
-const DATED = /^\/api\/(bins|zones|predictions(?!\/what-if)|routes|analytics)/;
+const DATED = /^\/api\/(bins|zones|predictions(?!\/what-if)|routes|analytics|alerts)/;
 
-async function request(path, { method = "GET", params, body } = {}) {
+export function setAsOf(day) {
+  asOf = day || null;
+}
+
+export const auth = {
+  token: () => localStorage.getItem(TOKEN_KEY),
+  set: (t) => (t ? localStorage.setItem(TOKEN_KEY, t) : localStorage.removeItem(TOKEN_KEY)),
+};
+
+export class ApiError extends Error {
+  constructor(status, message) {
+    super(message);
+    this.status = status;
+  }
+}
+
+export async function request(path, { method = "GET", params, body } = {}) {
   const url = new URL(`${BASE}${path}`, window.location.origin);
-  if (asOf && method === "GET" && DATED.test(path)) url.searchParams.set("as_of", asOf);
+  if (asOf && DATED.test(path) && (method === "GET" || path.startsWith("/api/alerts"))) url.searchParams.set("as_of", asOf);
   Object.entries(params || {}).forEach(([k, v]) => {
     if (v !== undefined && v !== null && v !== "") url.searchParams.set(k, v);
   });
-  const res = await fetch(url, {
-    method,
-    headers: body ? { "Content-Type": "application/json" } : undefined,
-    body: body ? JSON.stringify(body) : undefined,
-  });
+  const headers = {};
+  if (body) headers["Content-Type"] = "application/json";
+  const token = auth.token();
+  if (token) headers.Authorization = `Bearer ${token}`;
+  const res = await fetch(url, { method, headers, body: body ? JSON.stringify(body) : undefined });
+  if (res.status === 401 && !path.startsWith("/api/auth/login")) {
+    auth.set(null);
+    window.dispatchEvent(new Event("wastewise:logout"));
+  }
   if (!res.ok) {
     let detail = res.statusText;
     try {
@@ -25,16 +46,19 @@ async function request(path, { method = "GET", params, body } = {}) {
     } catch {
       /* non-JSON error body */
     }
-    throw new Error(`${res.status}: ${detail}`);
+    throw new ApiError(res.status, detail);
   }
-  return res.json();
-}
-
-export function setAsOf(day) {
-  asOf = day || null;
+  return res.status === 204 ? null : res.json();
 }
 
 export const api = {
+  // auth & users
+  login: (email, password) => request("/api/auth/login", { method: "POST", body: { email, password } }),
+  me: () => request("/api/auth/me"),
+  users: () => request("/api/users"),
+  createUser: (body) => request("/api/users", { method: "POST", body }),
+  removeUser: (id) => request(`/api/users/${id}`, { method: "DELETE" }),
+  // city data
   health: () => request("/api/health"),
   zones: () => request("/api/zones"),
   bins: (params) => request("/api/bins", { params }),
@@ -49,6 +73,16 @@ export const api = {
   weekday: () => request("/api/analytics/weekday"),
   composition: (days = 30) => request("/api/analytics/composition", { params: { days } }),
   monthly: () => request("/api/analytics/monthly"),
+  // crews
+  collections: (date) => request("/api/collections", { params: { date } }),
+  collect: (body) => request("/api/collections", { method: "POST", body }),
+  undoCollect: (id) => request(`/api/collections/${id}`, { method: "DELETE" }),
+  // alerts & model ops
+  alerts: () => request("/api/alerts"),
+  sendAlerts: () => request("/api/alerts/send", { method: "POST" }),
   modelMetrics: () => request("/api/model/metrics"),
   evaluation: () => request("/api/model/evaluation"),
+  drift: () => request("/api/model/drift"),
+  retrain: (source = "db") => request("/api/model/retrain", { method: "POST", body: { source } }),
+  retrainStatus: () => request("/api/model/retrain/status"),
 };
