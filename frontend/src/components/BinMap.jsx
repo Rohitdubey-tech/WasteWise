@@ -2,7 +2,7 @@ import { useEffect } from "react";
 import { CircleMarker, MapContainer, Marker, Polyline, TileLayer, Tooltip, useMap } from "react-leaflet";
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
-import { STATUS, fmt } from "../charts/palette";
+import { INK, STATUS, fmt } from "../charts/palette";
 import { statusFor } from "./FillBar";
 
 const depotIcon = L.divIcon({
@@ -27,14 +27,21 @@ function FitBounds({ points }) {
  * City map of bins coloured by fill status. `valueKey` picks which fill value
  * drives the colour (current or predicted). Optional `routes` draws truck paths.
  */
-export default function BinMap({
+export default function BinMap(props) {
+  const depotList = props.depots || (props.depot ? [props.depot] : []);
+  return <BinMapInner {...props} depotList={depotList} />;
+}
+
+function BinMapInner({
   bins = [],
   valueKey = "fill_level_pct",
   height = 420,
   routes = [],
   depot,
+  depots,
   onSelect,
   selectedId,
+  depotList,
 }) {
   const center = bins.length
     ? [bins.reduce((s, b) => s + b.lat, 0) / bins.length, bins.reduce((s, b) => s + b.lon, 0) / bins.length]
@@ -47,7 +54,7 @@ export default function BinMap({
           attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
           url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"
         />
-        <FitBounds points={[...bins.map((b) => [b.lat, b.lon]), ...(depot ? [[depot.lat, depot.lon]] : [])]} />
+        <FitBounds points={[...bins.map((b) => [b.lat, b.lon]), ...depotList.map((d) => [d.lat, d.lon])]} />
         {routes.map((r) => (
           <Polyline
             key={r.truck_id}
@@ -65,7 +72,7 @@ export default function BinMap({
               center={[b.lat, b.lon]}
               radius={selected ? 10 : 7}
               pathOptions={{
-                color: selected ? "#ffffff" : "#111111",
+                color: selected ? INK.primary : INK.surface,
                 weight: selected ? 3 : 2,
                 fillColor: b.routeColor || STATUS[status].color,
                 fillOpacity: 0.95,
@@ -88,11 +95,11 @@ export default function BinMap({
             </CircleMarker>
           );
         })}
-        {depot && (
-          <Marker position={[depot.lat, depot.lon]} icon={depotIcon}>
-            <Tooltip direction="top">{depot.name}</Tooltip>
+        {depotList.map((d) => (
+          <Marker key={d.name} position={[d.lat, d.lon]} icon={depotIcon}>
+            <Tooltip direction="top">{d.name}</Tooltip>
           </Marker>
-        )}
+        ))}
       </MapContainer>
     </div>
   );

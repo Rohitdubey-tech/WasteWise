@@ -1,5 +1,5 @@
 import { useId } from "react";
-import { BRAND } from "../charts/palette";
+import { INK, THEME } from "../charts/palette";
 
 /** Semicircle gauge: `value` of `max`, with the figure in the middle. */
 export default function Gauge({ value, max, label, display }) {
@@ -16,11 +16,11 @@ export default function Gauge({ value, max, label, display }) {
       <svg viewBox="0 0 200 112" role="img" aria-label={`${display ?? value} ${label}`}>
         <defs>
           <linearGradient id={id} x1="0" x2="1" y1="0" y2="0">
-            <stop offset="0%" stopColor="#3f8f4d" />
-            <stop offset="100%" stopColor={BRAND} />
+            <stop offset="0%" stopColor={THEME.brandStart} />
+            <stop offset="100%" stopColor={THEME.brand} />
           </linearGradient>
         </defs>
-        <path d={arc} fill="none" stroke="#3a3a3a" strokeWidth="22" strokeLinecap="round" />
+        <path d={arc} fill="none" stroke={INK.gaugeTrack} strokeWidth="22" strokeLinecap="round" />
         <path
           d={arc}
           fill="none"
@@ -31,7 +31,7 @@ export default function Gauge({ value, max, label, display }) {
           strokeDasharray={`${pct * 100} 100`}
         />
         {ticks.map((t, i) => (
-          <line key={i} {...t} stroke="rgba(255,255,255,0.12)" strokeWidth="1.2" />
+          <line key={i} {...t} stroke={THEME.name === "light" ? "rgba(0,0,0,0.08)" : "rgba(255,255,255,0.12)"} strokeWidth="1.2" />
         ))}
       </svg>
       <div className="gauge-center">
