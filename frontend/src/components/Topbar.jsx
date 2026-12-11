@@ -1,9 +1,12 @@
 import { useEffect, useRef, useState } from "react";
-import { useLocation, useNavigate } from "react-router-dom";
-import { CalendarDays, ChevronLeft, ChevronRight, Download, LayoutGrid, Plus, Search, X } from "lucide-react";
+import { Link, useLocation, useNavigate } from "react-router-dom";
+import { Bell, CalendarDays, ChevronLeft, ChevronRight, Download, LogOut, Plus, Search, Send, X } from "lucide-react";
+import { useAuth } from "../hooks/useAuth";
 import { api } from "../services/api";
 
 const TITLES = {
+  "/driver": "Collection route",
+  "/users": "Users",
   "/": "Overview",
   "/bins": "Bin Monitor",
   "/forecasts": "Forecasts",
@@ -79,9 +82,130 @@ function DatePicker({ date, isLatest, min, max, onChange }) {
   );
 }
 
-export default function Topbar({ date, isLatest, min, max, onDateChange }) {
+function useOutside(ref, onClose) {
+  useEffect(() => {
+    const onDown = (e) => ref.current && !ref.current.contains(e.target) && onClose();
+    const onKey = (e) => e.key === "Escape" && onClose();
+    document.addEventListener("mousedown", onDown);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("mousedown", onDown);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [ref, onClose]);
+}
+
+function AlertsBell({ alerts, isAdmin }) {
+  const [open, setOpen] = useState(false);
+  const [sending, setSending] = useState(null);
+  const ref = useRef(null);
+  useOutside(ref, () => setOpen(false));
+  const list = alerts?.alerts || [];
+  const urgent = list.filter((a) => a.severity !== "info").length;
+  const canSend = alerts && Object.values(alerts.channels).some(Boolean);
+
+  const send = async () => {
+    setSending("Sending…");
+    try {
+      const r = await api.sendAlerts();
+      setSending(`Sent ${r.alerts} alerts via ${Object.keys(r.sent).join(" and ")}.`);
+    } catch (e) {
+      setSending(e.message);
+    }
+  };
+
+  return (
+    <div className="popover-wrap" ref={ref}>
+      <button className="icon-btn" onClick={() => setOpen((o) => !o)} aria-label={`${urgent} alerts`} aria-expanded={open}>
+        <Bell size={16} aria-hidden />
+        {urgent > 0 && <span className="count">{urgent > 99 ? "99+" : urgent}</span>}
+      </button>
+      {open && (
+        <div className="popover" role="dialog" aria-label="Alerts">
+          <div className="popover-head">
+            <div>
+              <div className="strong">Alerts</div>
+              <div className="muted tiny">{alerts ? `For ${alerts.forecast_date}` : "Loading…"}</div>
+            </div>
+            {isAdmin && (
+              <button
+                className="btn small"
+                onClick={send}
+                disabled={!canSend}
+                title={canSend ? "Send these alerts as one digest" : "Set SMTP_* or ALERT_WEBHOOK_URL on the server to enable"}
+              >
+                <Send size={13} aria-hidden /> Send digest
+              </button>
+            )}
+          </div>
+          {sending && <div className="popover-item muted">{sending}</div>}
+          {isAdmin && !canSend && (
+            <div className="popover-item muted">
+              Email/webhook delivery is off. Configure it on the server to send digests.
+            </div>
+          )}
+          {list.length === 0 && <div className="popover-item muted">No alerts. All clear.</div>}
+          {list.map((a) => (
+            <div className="popover-item" key={a.id}>
+              <span className={`sev ${a.severity}`} aria-hidden />
+              <div>
+                <div className="strong">
+                  {a.bin_id ? (
+                    <Link className="link" to={`/forecasts?bin=${a.bin_id}`} onClick={() => setOpen(false)}>
+                      {a.title}
+                    </Link>
+                  ) : (
+                    a.title
+                  )}
+                </div>
+                <div className="muted">{a.detail}</div>
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+
+function UserMenu({ user, onLogout }) {
+  const [open, setOpen] = useState(false);
+  const ref = useRef(null);
+  useOutside(ref, () => setOpen(false));
+  const initials = user.name
+    .split(" ")
+    .map((w) => w[0])
+    .slice(0, 2)
+    .join("")
+    .toUpperCase();
+  return (
+    <div className="popover-wrap" ref={ref}>
+      <button className="user-chip" onClick={() => setOpen((o) => !o)} aria-expanded={open} aria-label="Account menu">
+        <span className="avatar">{initials}</span>
+      </button>
+      {open && (
+        <div className="popover user-menu">
+          <div style={{ padding: "8px 10px 10px" }}>
+            <div className="strong">{user.name}</div>
+            <div className="muted tiny">{user.email}</div>
+            <div className="role-tag" style={{ marginTop: 4 }}>
+              {user.role}
+              {user.truck_id ? ` · Truck ${user.truck_id}` : ""}
+            </div>
+          </div>
+          <button className="menu-item" onClick={onLogout}>
+            <LogOut size={15} aria-hidden /> Sign out
+          </button>
+        </div>
+      )}
+    </div>
+  );
+}
+
+export default function Topbar({ date, isLatest, min, max, onDateChange, alerts }) {
   const { pathname } = useLocation();
   const navigate = useNavigate();
+  const { user, logout, isStaff } = useAuth();
   const [q, setQ] = useState("");
   const [exporting, setExporting] = useState(false);
   const input = useRef(null);
@@ -121,18 +245,21 @@ export default function Topbar({ date, isLatest, min, max, onDateChange }) {
           <kbd>⌘K</kbd>
         </form>
         <DatePicker date={date} isLatest={isLatest} min={min} max={max} onChange={onDateChange} />
-        <button className="chip button" onClick={onExport} disabled={exporting}>
-          <Download size={14} aria-hidden />
-          {exporting ? "Exporting…" : "Export"}
-        </button>
-        <span className="divider" aria-hidden />
-        <button className="btn" onClick={() => navigate("/routes")}>
-          <Plus size={15} aria-hidden />
-          Plan routes
-        </button>
-        <span className="avatar" aria-hidden>
-          <LayoutGrid size={16} />
-        </span>
+        {isStaff && (
+          <>
+            <button className="chip button" onClick={onExport} disabled={exporting}>
+              <Download size={14} aria-hidden />
+              {exporting ? "Exporting…" : "Export"}
+            </button>
+            <AlertsBell alerts={alerts} isAdmin={user?.role === "admin"} />
+            <span className="divider" aria-hidden />
+            <button className="btn" onClick={() => navigate("/routes")}>
+              <Plus size={15} aria-hidden />
+              Plan routes
+            </button>
+          </>
+        )}
+        {user && <UserMenu user={user} onLogout={logout} />}
       </div>
     </header>
   );

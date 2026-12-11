@@ -3,6 +3,8 @@ import { Outlet } from "react-router-dom";
 import { History } from "lucide-react";
 import Sidebar from "../components/Sidebar";
 import Topbar from "../components/Topbar";
+import { useAuth } from "../hooks/useAuth";
+import { useTheme } from "../hooks/useTheme";
 import { useApi } from "../hooks/useApi";
 import { api, setAsOf } from "../services/api";
 
@@ -26,9 +28,14 @@ export default function MainLayout() {
     return saved;
   });
 
+  const { user, isStaff } = useAuth();
+  const { theme, toggle } = useTheme();
+  const none = () => Promise.resolve(null);
   const health = useApi(() => api.health(), []);
-  const kpis = useApi(() => api.kpis(), [asOf]);
-  const forecast = useApi(() => api.forecast(), [asOf]);
+  // Drivers can't see analytics or forecasts, so they skip these.
+  const kpis = useApi(() => (isStaff ? api.kpis() : none()), [asOf, isStaff]);
+  const forecast = useApi(() => (isStaff ? api.forecast() : none()), [asOf, isStaff]);
+  const alerts = useApi(() => (isStaff ? api.alerts() : none()), [asOf, isStaff]);
 
   const range = health.data?.data;
   const latest = range?.last_day;
@@ -56,7 +63,7 @@ export default function MainLayout() {
 
   return (
     <div className="app-shell">
-      <Sidebar health={health.data} counts={counts} />
+      <Sidebar health={health.data} counts={counts} role={user?.role} theme={theme} onToggleTheme={toggle} />
       <main className="main">
         <Topbar
           date={viewing || latest}
@@ -64,6 +71,7 @@ export default function MainLayout() {
           min={range?.earliest_as_of}
           max={latest}
           onDateChange={changeDate}
+          alerts={alerts.data}
         />
         {health.error && (
           <div className="banner error">
@@ -87,8 +95,8 @@ export default function MainLayout() {
             </button>
           </div>
         )}
-        {/* Remount pages when the date changes so every view refetches for it. */}
-        <Outlet key={viewing || "latest"} />
+        {/* Remount pages when the date or theme changes so every view refetches and redraws. */}
+        <Outlet key={`${viewing || "latest"}-${theme}`} />
       </main>
     </div>
   );
