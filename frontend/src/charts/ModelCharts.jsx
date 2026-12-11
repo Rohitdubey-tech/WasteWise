@@ -166,3 +166,78 @@ export function ResidualHistogram({ data, height = 220 }) {
     </ResponsiveContainer>
   );
 }
+
+
+/** MAE by days ahead, with 80%-range coverage in the tooltip (one series). */
+export function HorizonChart({ data, height = 240 }) {
+  const rows = data.map((d) => ({ ...d, label: `${d.horizon} day${d.horizon > 1 ? "s" : ""}` }));
+  return (
+    <ResponsiveContainer width="100%" height={height}>
+      <BarChart data={rows} margin={{ top: 8, right: 8, left: 0, bottom: 0 }} barCategoryGap={8}>
+        <CartesianGrid stroke={INK.grid} vertical={false} />
+        <XAxis dataKey="label" {...axisProps} />
+        <YAxis width={48} {...axisProps} axisLine={false} unit=" kg" />
+        <Tooltip
+          cursor={cursorFill}
+          content={
+            <ChartTooltip
+              valueFormatter={(v) => `${v.toFixed(2)} kg`}
+              extra={(p) => (
+                <div className="chart-tip-foot">
+                  80% range held {Math.round(p.coverage_80 * 100)}% of actuals · avg width {p.avg_interval_kg} kg
+                </div>
+              )}
+            />
+          }
+        />
+        <Bar dataKey="mae" name="Mean absolute error" fill={BRAND} radius={[4, 4, 0, 0]} maxBarSize={44} />
+      </BarChart>
+    </ResponsiveContainer>
+  );
+}
+
+/** Reliability diagram: predicted overflow probability vs how often bins really overflowed. */
+export function CalibrationChart({ bins, height = 280 }) {
+  const rows = bins.map((b) => ({ x: b.mean_predicted, y: b.observed, count: b.count }));
+  return (
+    <ResponsiveContainer width="100%" height={height}>
+      <ScatterChart margin={{ top: 8, right: 16, left: 0, bottom: 16 }}>
+        <CartesianGrid stroke={INK.grid} />
+        <XAxis
+          type="number" dataKey="x" domain={[0, 1]} tickFormatter={(v) => `${Math.round(v * 100)}%`} {...axisProps}
+          label={{ value: "Predicted chance of overflow", position: "insideBottom", offset: -8, fill: INK.secondary, fontSize: 12 }}
+        />
+        <YAxis type="number" dataKey="y" domain={[0, 1]} tickFormatter={(v) => `${Math.round(v * 100)}%`} width={48} {...axisProps} />
+        <ReferenceLine segment={[{ x: 0, y: 0 }, { x: 1, y: 1 }]} stroke={INK.axis} strokeDasharray="4 4" />
+        <Tooltip
+          cursor={{ strokeDasharray: "3 3" }}
+          content={({ active, payload }) =>
+            active && payload?.length ? (
+              <div className="chart-tip">
+                <div className="chart-tip-label">Predicted {Math.round(payload[0].payload.x * 100)}%</div>
+                <div>Actually overflowed: {Math.round(payload[0].payload.y * 100)}%</div>
+                <div className="chart-tip-foot">{payload[0].payload.count.toLocaleString()} bin-days</div>
+              </div>
+            ) : null
+          }
+        />
+        <Scatter data={rows} fill={BRAND} line={{ stroke: BRAND, strokeWidth: 2 }} shape="circle" />
+      </ScatterChart>
+    </ResponsiveContainer>
+  );
+}
+
+export function DriftChart({ data, baseline, height = 200 }) {
+  return (
+    <ResponsiveContainer width="100%" height={height}>
+      <LineChart data={data} margin={{ top: 8, right: 12, left: 0, bottom: 0 }}>
+        <CartesianGrid stroke={INK.grid} vertical={false} />
+        <XAxis dataKey="date" tickFormatter={fmt.date} minTickGap={24} {...axisProps} />
+        <YAxis width={48} {...axisProps} axisLine={false} unit=" kg" />
+        <ReferenceLine y={baseline} stroke={INK.axis} strokeDasharray="4 4" label={{ value: "test MAE", fill: INK.secondary, fontSize: 11, position: "insideTopRight" }} />
+        <Tooltip content={<ChartTooltip labelFormatter={(l) => fmt.date(l)} valueFormatter={(v) => `${v.toFixed(2)} kg`} />} />
+        <Line dataKey="mae_kg" name="Daily MAE" stroke={BRAND} strokeWidth={2} dot={false} />
+      </LineChart>
+    </ResponsiveContainer>
+  );
+}

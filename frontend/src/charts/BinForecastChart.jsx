@@ -20,6 +20,7 @@ export function DailyWasteForecast({ series, height = 240 }) {
   const history = series.history.map((h) => ({ date: h.date, actual: h.waste_kg, collected: h.collected }));
   const forecast = series.forecast.map((f) => ({
     date: f.date,
+    actual: f.actual_waste_kg ?? undefined,
     forecast: f.predicted_waste_kg,
     range: [f.predicted_waste_kg - f.lower_kg, f.upper_kg - f.predicted_waste_kg],
     lower: f.lower_kg,
@@ -67,11 +68,15 @@ export function DailyWasteForecast({ series, height = 240 }) {
   );
 }
 
-/** Projected fill level if the bin is not emptied, against the 100% line. */
-export function FillProjection({ series, height = 200 }) {
+/** Projected fill level, with or without the bin's usual pickups, against the 100% line. */
+export function FillProjection({ series, schedule = false, height = 200 }) {
   const data = [
-    { date: series.history.at(-1)?.date, fill: series.current_fill_pct },
-    ...series.forecast.map((f) => ({ date: f.date, fill: f.cumulative_fill_pct })),
+    { date: series.as_of, fill: series.current_fill_pct },
+    ...series.forecast.map((f) => ({
+      date: f.date,
+      fill: schedule ? f.scheduled_fill_pct : f.cumulative_fill_pct,
+      pickup: schedule && f.scheduled_pickup,
+    })),
   ];
   const max = Math.max(110, ...data.map((d) => d.fill));
   return (
@@ -87,7 +92,13 @@ export function FillProjection({ series, height = 200 }) {
           label={{ value: "Full", position: "insideTopRight", fill: INK.secondary, fontSize: 12 }}
         />
         <Tooltip
-          content={<ChartTooltip labelFormatter={(l) => fmt.date(l)} valueFormatter={(v) => `${v.toFixed(0)}%`} />}
+          content={
+            <ChartTooltip
+              labelFormatter={(l) => fmt.date(l)}
+              valueFormatter={(v) => `${v.toFixed(0)}%`}
+              extra={(p) => (p?.pickup ? <div className="chart-tip-foot">Scheduled pickup that morning</div> : null)}
+            />
+          }
         />
         <Line
           dataKey="fill"

@@ -8,7 +8,7 @@ function LastLabel({ x, y, width, height, value, index, count }) {
   const cx = x + width / 2;
   const cy = y + 34;
   return (
-    <text x={cx} y={cy} transform={`rotate(-90 ${cx} ${cy})`} textAnchor="middle" dominantBaseline="central" fill="#0c1a0f" fontSize="12" fontWeight="700">
+    <text x={cx} y={cy} transform={`rotate(-90 ${cx} ${cy})`} textAnchor="middle" dominantBaseline="central" fill={INK.onBrand} fontSize="12" fontWeight="700">
       {fmt.kg(value)}
     </text>
   );

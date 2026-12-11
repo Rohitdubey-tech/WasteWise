@@ -1,19 +1,59 @@
-// Chart colours for the dark theme. Categorical slots use the dark-surface
-// steps of the validated palette, assigned in a fixed order and tied to the
-// entity (a waste type or zone type always keeps its colour). Single-series
+// Chart colours. Categorical slots come from the validated palette (light and
+// dark steps of the same hues), assigned in a fixed order and tied to the
+// entity: a waste type or zone type always keeps its colour. Single-series
 // charts use the brand green. Status colours are reserved for bin state and
 // always appear with a text label.
+//
+// The exported objects are updated in place by applyTheme(); the layout
+// remounts pages on a theme change so every chart re-reads them.
 
-export const BRAND = "#6cc47a";
-export const BRAND_DIM = "#3d7a48";
+const THEMES = {
+  dark: {
+    brand: "#6cc47a",
+    brandDim: "#3d7a48",
+    brandStart: "#3f8f4d",
+    onBrand: "#0c1a0f",
+    series: ["#338ced", "#e76624", "#00a888", "#d28e05", "#e24d8b", "#0aac23", "#9887ef", "#eb6263"],
+    ink: { primary: "#efefef", secondary: "#9c9c9c", grid: "#2b2b2b", axis: "#474747", surface: "#1c1c1c", track: "#2a2a2a", gaugeTrack: "#3a3a3a", muted: "#6b6b6b" },
+  },
+  light: {
+    brand: "#2e9d4c",
+    brandDim: "#a6d6b0",
+    brandStart: "#7cc48d",
+    onBrand: "#ffffff",
+    series: ["#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac", "#008a17", "#6a4ce2", "#ec4647"],
+    ink: { primary: "#191919", secondary: "#666666", grid: "#e7e7e7", axis: "#c2c2c2", surface: "#ffffff", track: "#eef0ec", gaugeTrack: "#e3e6e1", muted: "#b8b8b8" },
+  },
+};
 
-export const SERIES = ["#338ced", "#e76624", "#00a888", "#d28e05", "#e24d8b", "#0aac23", "#9887ef", "#eb6263"];
+export const SERIES = [...THEMES.dark.series];
+export const INK = { ...THEMES.dark.ink, onBrand: THEMES.dark.onBrand };
+export const THEME = { brand: THEMES.dark.brand, brandDim: THEMES.dark.brandDim, brandStart: THEMES.dark.brandStart, name: "dark" };
+// Kept as live getters so existing imports (BRAND, BRAND_DIM) follow the theme.
+export let BRAND = THEME.brand;
+export let BRAND_DIM = THEME.brandDim;
 
 export const WASTE_TYPES = ["general", "recyclable", "organic"];
-export const WASTE_COLORS = { general: SERIES[0], recyclable: SERIES[1], organic: SERIES[2] };
-
+export const WASTE_COLORS = {};
 export const ZONE_TYPES = ["commercial", "market", "residential", "institutional", "industrial", "mixed"];
-export const ZONE_COLORS = Object.fromEntries(ZONE_TYPES.map((z, i) => [z, SERIES[i]]));
+export const ZONE_COLORS = {};
+export const TRUCK_COLORS = SERIES;
+
+function sync() {
+  WASTE_TYPES.forEach((k, i) => (WASTE_COLORS[k] = SERIES[i]));
+  ZONE_TYPES.forEach((k, i) => (ZONE_COLORS[k] = SERIES[i]));
+}
+sync();
+
+export function applyTheme(name) {
+  const t = THEMES[name] || THEMES.dark;
+  SERIES.splice(0, SERIES.length, ...t.series);
+  Object.assign(INK, t.ink, { onBrand: t.onBrand });
+  Object.assign(THEME, { brand: t.brand, brandDim: t.brandDim, brandStart: t.brandStart, name });
+  BRAND = t.brand;
+  BRAND_DIM = t.brandDim;
+  sync();
+}
 
 export const STATUS = {
   normal: { color: "#0aac23", label: "Normal" },
@@ -22,24 +62,21 @@ export const STATUS = {
   critical: { color: "#dc3c3d", label: "Critical" },
 };
 
-export const TRUCK_COLORS = SERIES;
-
-export const INK = {
-  primary: "#efefef",
-  secondary: "#9c9c9c",
-  grid: "#2b2b2b",
-  axis: "#474747",
-  surface: "#1c1c1c",
-  track: "#2a2a2a",
-};
-
 export const axisProps = {
-  stroke: INK.axis,
-  tick: { fill: INK.secondary, fontSize: 12 },
+  get stroke() {
+    return INK.axis;
+  },
+  get tick() {
+    return { fill: INK.secondary, fontSize: 12 };
+  },
   tickLine: false,
 };
 
-export const cursorFill = { fill: "rgba(255,255,255,0.04)" };
+export const cursorFill = {
+  get fill() {
+    return THEME.name === "light" ? "rgba(11,11,11,0.04)" : "rgba(255,255,255,0.04)";
+  },
+};
 
 export const fmt = {
   kg: (v) => (v >= 1000 ? `${(v / 1000).toFixed(1)} t` : `${Math.round(v)} kg`),
