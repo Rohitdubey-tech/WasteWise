@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { useSearchParams } from "react-router-dom";
-import { AlertOctagon, CalendarDays, Scale, Truck } from "lucide-react";
+import { AlertOctagon, CalendarDays, CloudSun, Scale, Truck } from "lucide-react";
 import Card from "../components/Card";
 import FillBar from "../components/FillBar";
 import PageHeader from "../components/PageHeader";
@@ -14,8 +14,61 @@ import { api } from "../services/api";
 
 const ACTIONS = ["Collect today", "Collect within 24h", "Monitor", "No action"];
 
+const WEATHER_SOURCE = {
+  observed: "recorded weather",
+  forecast: "Open-Meteo forecast",
+  recent: "last 7 days' average",
+};
+
+function WeatherChip({ weather }) {
+  return (
+    <span className="weather-chip" title={`Weather used: ${WEATHER_SOURCE[weather.source]}`}>
+      <CloudSun size={13} aria-hidden />
+      {weather.temperature_c}°C · {weather.rainfall_mm} mm rain · {WEATHER_SOURCE[weather.source]}
+    </span>
+  );
+}
+
+function AccuracyPanel({ acc, date }) {
+  const o = acc.overflows;
+  return (
+    <Card title={`How the forecast for ${fmt.date(date)} did`} subtitle="That day has already happened, so each forecast is compared with what the sensors measured.">
+      <div className="acc-grid">
+        <div className="acc-item">
+          <div className="muted tiny">Average error</div>
+          <div className="big">{acc.mae_kg.toFixed(1)} kg</div>
+          <div className="muted tiny">per bin · {acc.wmape}% of waste</div>
+        </div>
+        <div className="acc-item">
+          <div className="muted tiny">Inside the 80% range</div>
+          <div className="big">{acc.within_range_pct}%</div>
+          <div className="muted tiny">of {acc.bins_compared} bins</div>
+        </div>
+        <div className="acc-item">
+          <div className="muted tiny">City total</div>
+          <div className="big">{fmt.kg(acc.predicted_total_kg)}</div>
+          <div className="muted tiny">predicted · actual {fmt.kg(acc.actual_total_kg)}</div>
+        </div>
+        <div className="acc-item">
+          <div className="muted tiny">Overflows caught</div>
+          <div className="big">
+            {o.caught} / {o.actual}
+          </div>
+          <div className="muted tiny">{o.missed} missed</div>
+        </div>
+        <div className="acc-item">
+          <div className="muted tiny">False alarms</div>
+          <div className="big">{o.false_alarms}</div>
+          <div className="muted tiny">of {o.alerted} alerts</div>
+        </div>
+      </div>
+    </Card>
+  );
+}
+
 function BinForecastPanel({ binId }) {
   const series = useApi(() => api.binForecast(binId, 7), [binId]);
+  const [schedule, setSchedule] = useState(true);
   return (
     <Async result={series} height={460}>
       {(s) => (
@@ -27,14 +80,27 @@ function BinForecastPanel({ binId }) {
                 Now {s.current_fill_pct}% full · {s.capacity_kg} kg capacity
               </div>
             </div>
-            <span className={`pill ${s.days_until_full && s.days_until_full <= 1 ? "pill-critical" : "pill-normal"}`}>
-              {s.days_until_full ? `Full in ${s.days_until_full} day${s.days_until_full > 1 ? "s" : ""}` : "Not full within 7 days"}
-            </span>
+            {(() => {
+              const d = schedule ? s.days_until_full_with_schedule : s.days_until_full;
+              return (
+                <span className={`pill ${d && d <= 1 ? "pill-critical" : d ? "pill-high" : "pill-normal"}`}>
+                  {d ? `Full in ${d} day${d > 1 ? "s" : ""}` : "Not full within 7 days"}
+                </span>
+              );
+            })()}
           </div>
           <h4 className="chart-heading">Daily waste: last 3 weeks and next 7 days</h4>
           <DailyWasteForecast series={s} />
-          <h4 className="chart-heading">Projected fill if the bin is not emptied</h4>
-          <FillProjection series={s} />
+          <div className="badge-row" style={{ justifyContent: "space-between", marginTop: 16 }}>
+            <h4 className="chart-heading" style={{ margin: 0 }}>
+              Projected fill {schedule ? "with the usual pickups" : "if the bin is not emptied"}
+            </h4>
+            <label className="toggle-row">
+              <input type="checkbox" checked={schedule} onChange={(e) => setSchedule(e.target.checked)} />
+              Follow pickup schedule (every {s.collection_interval_days} day{s.collection_interval_days > 1 ? "s" : ""})
+            </label>
+          </div>
+          <FillProjection series={s} schedule={schedule} />
         </div>
       )}
     </Async>
@@ -148,6 +214,12 @@ function WhatIf() {
             <div className="big">{result.predicted_waste_kg} kg</div>
           </div>
           <div>
+            <div className="muted small">Likely range (80%)</div>
+            <div className="big">
+              {Math.round(result.lower_kg)}–{Math.round(result.upper_kg)} kg
+            </div>
+          </div>
+          <div>
             <div className="muted small">Share of capacity</div>
             <div className="big">{result.predicted_fill_pct_of_capacity}%</div>
           </div>
@@ -183,16 +255,22 @@ export default function Forecasts() {
 
       <Async result={forecast} height={110}>
         {(f) => (
+          <>
+          <div className="badge-row">
+            <WeatherChip weather={f.weather} />
+          </div>
           <div className="stat-grid four">
             <StatCard label="Forecast for" value={fmt.date(f.forecast_date)} icon={CalendarDays} hint={f.model_name.replace(/_/g, " ")} />
             <StatCard label="Predicted city waste" value={fmt.kg(f.total_predicted_kg)} icon={Scale} hint={`Across ${f.forecasts.length} bins`} />
             <StatCard label="Bins to collect" value={f.bins_to_collect} icon={Truck} hint="Today or within 24h" tone="warn" />
             <StatCard label="High overflow risk" value={f.high_risk_bins} icon={AlertOctagon} hint="50%+ chance of overflowing" tone="critical" />
           </div>
+          {f.accuracy && <AccuracyPanel acc={f.accuracy} date={f.forecast_date} />}
+          </>
         )}
       </Async>
 
-      <div className="grid-1-1">
+      <div className="grid-1-1 forecast-grid">
         <Card
           title="Bin forecasts"
           subtitle="Sorted by overflow risk"
@@ -215,8 +293,9 @@ export default function Forecasts() {
                       <th>Bin</th>
                       <th className="num">Now</th>
                       <th className="num">Adds</th>
-                      <th style={{ width: 150 }}>Predicted fill</th>
+                      <th style={{ width: 110 }}>Predicted fill</th>
                       <th className="num">Risk</th>
+                      {forecast.data?.accuracy && <th className="num">Actual</th>}
                       <th>Action</th>
                     </tr>
                   </thead>
@@ -229,14 +308,38 @@ export default function Forecasts() {
                       >
                         <td>
                           <div className="strong">{r.bin_id}</div>
-                          <div className="muted tiny">{r.zone_name}</div>
+                          <div className="muted tiny ellipsis" title={r.zone_name}>{r.zone_name}</div>
                         </td>
                         <td className="num">{r.current_fill_pct.toFixed(0)}%</td>
-                        <td className="num">{r.predicted_waste_kg.toFixed(0)} kg</td>
+                        <td className="num" title={`80% range ${r.lower_kg.toFixed(0)}–${r.upper_kg.toFixed(0)} kg`}>
+                          {r.predicted_waste_kg.toFixed(0)} kg
+                          <div className="muted tiny">
+                            {r.lower_kg.toFixed(0)}–{r.upper_kg.toFixed(0)}
+                          </div>
+                        </td>
                         <td>
                           <FillBar value={r.predicted_fill_pct} compact />
                         </td>
                         <td className="num">{Math.round(r.overflow_risk * 100)}%</td>
+                        {forecast.data?.accuracy && (
+                          <td className="num">
+                            {r.actual ? (
+                              <>
+                                {r.actual.waste_kg.toFixed(0)} kg{" "}
+                                <span
+                                  className={r.actual.within_range ? "ok-mark" : "miss-mark"}
+                                  aria-label={r.actual.within_range ? "inside range" : "outside range"}
+                                  title={r.actual.within_range ? "Inside the 80% range" : "Outside the 80% range"}
+                                >
+                                  {r.actual.within_range ? "✓" : "✗"}
+                                </span>
+                                {r.actual.overflow && <div className="muted tiny">overflowed</div>}
+                              </>
+                            ) : (
+                              "—"
+                            )}
+                          </td>
+                        )}
                         <td>
                           <ActionBadge action={r.action} />
                         </td>
@@ -248,7 +351,7 @@ export default function Forecasts() {
             )}
           </Async>
         </Card>
-        <Card title="Bin outlook" subtitle="Recursive 7-day forecast, assuming no collection">
+        <Card title="Bin outlook" subtitle="A separate model for each of the next 7 days, with an 80% range">
           {current ? <BinForecastPanel binId={current} /> : <div className="empty">Select a bin</div>}
         </Card>
       </div>

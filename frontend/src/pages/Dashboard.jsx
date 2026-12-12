@@ -10,7 +10,7 @@ import { ActionBadge } from "../components/StatusBadge";
 import CumulativeChart from "../charts/CumulativeChart";
 import WasteTrendChart from "../charts/WasteTrendChart";
 import WeeklyBars from "../charts/WeeklyBars";
-import { BRAND, fmt } from "../charts/palette";
+import { BRAND, INK, fmt } from "../charts/palette";
 import { useApi } from "../hooks/useApi";
 import { api } from "../services/api";
 
@@ -87,7 +87,7 @@ export default function Dashboard() {
                       <span className="swatch round" style={{ background: BRAND }} /> Collect
                     </span>
                     <span className="legend-item">
-                      <span className="swatch round" style={{ background: "#3a3a3a" }} /> Can wait
+                      <span className="swatch round" style={{ background: INK.gaugeTrack }} /> Can wait
                     </span>
                   </div>
                   <div className="tip">
@@ -173,7 +173,13 @@ export default function Dashboard() {
       </div>
 
       <div className="dash-row-2">
-        <Card title="Collect next" subtitle={forecast.data ? `Highest overflow risk for ${fmt.date(forecast.data.forecast_date)}` : null} actions={<ShowAll to="/forecasts" />} bodyClass="flush">
+        <Card title="Collect next" subtitle={
+            forecast.data
+              ? forecast.data.accuracy
+                ? `For ${fmt.date(forecast.data.forecast_date)} · that day's forecasts were off by ${forecast.data.accuracy.mae_kg.toFixed(1)} kg per bin on average`
+                : `Highest overflow risk for ${fmt.date(forecast.data.forecast_date)}`
+              : null
+          } actions={<ShowAll to="/forecasts" />} bodyClass="flush">
           <Async result={forecast} height={320}>
             {(f) => (
               <table className="table">
