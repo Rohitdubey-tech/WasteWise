@@ -17,10 +17,12 @@ export default function RoutePlanner() {
   const [trucks, setTrucks] = useState(3);
   const [capacity, setCapacity] = useState(6000);
   const [zone, setZone] = useState("");
+  const [trips, setTrips] = useState(1);
+  const [shift, setShift] = useState(8);
   const t = useDebounced(threshold, 250);
   const plan = useApi(
-    () => api.routes({ threshold_pct: t, trucks, truck_capacity_kg: capacity, zone_id: zone }),
-    [t, trucks, capacity, zone],
+    () => api.routes({ threshold_pct: t, trucks, truck_capacity_kg: capacity, zone_id: zone, trips, shift_hours: shift }),
+    [t, trucks, capacity, zone, trips, shift],
   );
 
   // Colour each selected bin by its truck; unselected bins stay grey.
@@ -34,7 +36,7 @@ export default function RoutePlanner() {
       .filter((b) => !zone || b.zone_id === zone)
       .map((b) => ({
         ...b,
-        routeColor: assign[b.bin_id]?.color || INK.axis,
+        routeColor: assign[b.bin_id]?.color || INK.muted,
         truckId: assign[b.bin_id]?.truck,
         stopOrder: assign[b.bin_id]?.order,
       }));
@@ -75,6 +77,26 @@ export default function RoutePlanner() {
           </select>
         </label>
         <label>
+          <span className="muted small">Trips per truck</span>
+          <select className="input" value={trips} onChange={(e) => setTrips(Number(e.target.value))}>
+            {[1, 2, 3].map((n) => (
+              <option key={n} value={n}>
+                {n}
+              </option>
+            ))}
+          </select>
+        </label>
+        <label>
+          <span className="muted small">Shift</span>
+          <select className="input" value={shift} onChange={(e) => setShift(Number(e.target.value))}>
+            {[4, 6, 8, 10].map((n) => (
+              <option key={n} value={n}>
+                {n} h
+              </option>
+            ))}
+          </select>
+        </label>
+        <label>
           <span className="muted small">Zone</span>
           <select className="input" value={zone} onChange={(e) => setZone(e.target.value)}>
             <option value="">Whole city</option>
@@ -102,6 +124,13 @@ export default function RoutePlanner() {
               <StatCard label="Fuel saved" value={`${p.fuel_saved_l} L`} icon={Fuel} hint="Diesel, per collection day" />
               <StatCard label="CO₂ avoided" value={`${p.co2_saved_kg} kg`} icon={Leaf} hint="Per collection day" />
             </div>
+            <div className="badge-row">
+              <span className="status-pill">Solver: {p.solver === "or-tools" ? "Google OR-Tools" : "sweep heuristic"}</span>
+              <span className="status-pill">
+                Distances: {p.distance_source === "road" ? "road network (OSRM)" : "straight line × 1.3"}
+              </span>
+              <span className="status-pill">Depots: {p.depots.map((d) => d.name).join(", ")}</span>
+            </div>
             {p.unassigned_bins.length > 0 && (
               <div className="banner warn">
                 {p.unassigned_bins.length} bins don't fit in the fleet's capacity: {p.unassigned_bins.join(", ")}. Add a
@@ -123,7 +152,7 @@ export default function RoutePlanner() {
           }
         >
           <Async result={forecast} height={480}>
-            {() => <BinMap bins={mapBins} valueKey="predicted_fill_pct" routes={routes} depot={plan.data?.depot} height={480} />}
+            {() => <BinMap bins={mapBins} valueKey="predicted_fill_pct" routes={routes} depots={plan.data?.depots} height={480} />}
           </Async>
         </Card>
         <Card title="Stops by truck" bodyClass="flush">
@@ -139,13 +168,19 @@ export default function RoutePlanner() {
                         <span className="swatch round" style={{ background: tr.color }} />
                         <strong>Truck {tr.truck_id}</strong>
                         <span className="muted small">
-                          {tr.stops.length} stops · {tr.distance_km} km · {fmt.kg(tr.load_kg)} ({tr.utilisation_pct}%)
+                          {tr.depot} · {tr.stops.length} stops · {tr.distance_km} km · ~{Math.round(tr.duration_min / 6) / 10} h ·{" "}
+                          {fmt.kg(tr.load_kg)}
+                          {tr.trips > 1 ? ` over ${tr.trips} trips` : ""} ({tr.utilisation_pct}%)
                         </span>
                       </div>
                       <ol className="stops">
                         {tr.stops.map((s) => (
-                          <li key={s.bin_id}>
-                            <span className="strong">{s.bin_id}</span>
+                          <li key={s.bin_id} style={s.collected ? { opacity: 0.55 } : undefined}>
+                            <span className="strong">
+                              {s.bin_id}
+                              {s.collected ? " ✓" : ""}
+                            </span>
+                            {tr.trips > 1 && <span className="muted tiny">trip {s.trip}</span>}
                             <span className="muted small">{s.zone_name}</span>
                             <span className="num small">{s.predicted_fill_pct.toFixed(0)}%</span>
                           </li>
