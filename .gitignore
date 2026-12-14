@@ -14,3 +14,4 @@ backend/.env
 cache/
 backend/.wastewise_secret
 backend/cache/
+backup_*/
