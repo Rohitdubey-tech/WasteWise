@@ -3,8 +3,9 @@ FROM python:3.12-slim
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 WASTEWISE_ROOT=/app
 WORKDIR /app
 
-RUN pip install --no-cache-dir fastapi "uvicorn[standard]" sqlalchemy pydantic psycopg2-binary \
-    numpy pandas scikit-learn joblib
+COPY requirements.txt .
+RUN grep -vE "^(matplotlib|jupyter|pytest|httpx)" requirements.txt > /tmp/req.txt \
+    && pip install --no-cache-dir -r /tmp/req.txt
 
 COPY ml ./ml
 COPY backend ./backend

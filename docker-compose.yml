@@ -20,6 +20,21 @@ services:
     environment:
       DATABASE_URL: postgresql+psycopg2://wastewise:wastewise@db:5432/wastewise
       CORS_ORIGINS: http://localhost:8080
+      # Set a long random value in production (e.g. `openssl rand -hex 32`).
+      WASTEWISE_SECRET: ${WASTEWISE_SECRET:-change-me-in-production}
+      WEATHER_PROVIDER: ${WEATHER_PROVIDER:-openmeteo}
+      ROUTING_PROVIDER: ${ROUTING_PROVIDER:-osrm}
+      RETRAIN_EVERY_HOURS: ${RETRAIN_EVERY_HOURS:-0}
+      SMTP_HOST: ${SMTP_HOST:-}
+      SMTP_PORT: ${SMTP_PORT:-587}
+      SMTP_USER: ${SMTP_USER:-}
+      SMTP_PASSWORD: ${SMTP_PASSWORD:-}
+      ALERT_EMAIL_FROM: ${ALERT_EMAIL_FROM:-}
+      ALERT_EMAIL_TO: ${ALERT_EMAIL_TO:-}
+      ALERT_WEBHOOK_URL: ${ALERT_WEBHOOK_URL:-}
+    volumes:
+      - models:/app/ml/saved_models
+      - routing-cache:/app/backend/cache
     depends_on:
       db:
         condition: service_healthy
@@ -35,3 +50,5 @@ services:
 
 volumes:
   pgdata:
+  models:
+  routing-cache:
