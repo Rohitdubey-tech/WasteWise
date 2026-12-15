@@ -72,6 +72,8 @@ class User(Base):
     password_hash: Mapped[str] = mapped_column(String(100))
     truck_id: Mapped[int | None] = mapped_column(Integer, nullable=True)
     is_active: Mapped[bool] = mapped_column(Boolean, default=True)
+    # "active" accounts can sign in; "pending" ones registered themselves and wait for an admin.
+    status: Mapped[str] = mapped_column(String(16), default="active")
     created_at: Mapped[datetime] = mapped_column(DateTime, default=lambda: datetime.now(timezone.utc))
 
 

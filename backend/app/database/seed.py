@@ -42,7 +42,10 @@ def init_db() -> None:
             current = conn.execute(text("SELECT version_num FROM alembic_version")).scalar()
     # Tables created outside migrations (older versions used create_all):
     # stamp the newest revision whose tables already exist, then upgrade.
-    if {"users", "collection_events"} <= tables and current in (None, "0001"):
+    user_cols = {c["name"] for c in inspect(engine).get_columns("users")} if "users" in tables else set()
+    if "status" in user_cols and current in (None, "0001", "0002"):
+        command.stamp(cfg, "0003")
+    elif {"users", "collection_events"} <= tables and current in (None, "0001"):
         command.stamp(cfg, "0002")
     elif "zones" in tables and current is None:
         command.stamp(cfg, "0001")

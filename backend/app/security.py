@@ -72,7 +72,7 @@ def current_user(
     except jwt.PyJWTError:
         raise unauthorized
     user = db.get(User, int(payload["sub"]))
-    if user is None or not user.is_active:
+    if user is None or not user.is_active or user.status != "active":
         raise unauthorized
     return user
 

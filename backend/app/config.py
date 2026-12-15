@@ -25,6 +25,8 @@ SEED_ON_STARTUP = os.getenv("SEED_ON_STARTUP", "true").lower() == "true"
 AUTH_ENABLED = os.getenv("AUTH_ENABLED", "true").lower() == "true"
 SECRET_KEY = os.getenv("WASTEWISE_SECRET", "")
 TOKEN_HOURS = int(os.getenv("TOKEN_HOURS", "12"))
+# Self-registration from the sign-in page; new accounts wait for an admin's approval.
+REGISTRATION_ENABLED = os.getenv("REGISTRATION_ENABLED", "true").lower() == "true"
 
 # Model operations: retrain every N hours from the database (0 = only on demand).
 RETRAIN_EVERY_HOURS = float(os.getenv("RETRAIN_EVERY_HOURS", "0"))
