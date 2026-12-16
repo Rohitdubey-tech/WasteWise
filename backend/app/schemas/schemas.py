@@ -1,11 +1,11 @@
 from __future__ import annotations
 
-from datetime import date, datetime
+from datetime import date, datetime, timezone
 
 DateT = date  # alias for fields that are themselves called "date"
 from typing import Literal
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 BinStatus = Literal["normal", "moderate", "high", "critical"]
 ZoneType = Literal["commercial", "market", "residential", "institutional", "industrial", "mixed"]
@@ -277,6 +277,14 @@ class UserOut(BaseModel):
     name: str
     role: Role
     truck_id: int | None = None
+    status: Literal["active", "pending"] = "active"
+    created_at: datetime | None = None
+
+    @field_validator("created_at")
+    @classmethod
+    def _utc(cls, v):
+        # SQLite drops the timezone; stored values are UTC.
+        return v.replace(tzinfo=timezone.utc) if v and v.tzinfo is None else v
 
 
 class TokenOut(BaseModel):
@@ -285,8 +293,25 @@ class TokenOut(BaseModel):
     user: UserOut
 
 
+EMAIL_PATTERN = r"^[^@\s]+@[^@\s]+\.[^@\s]+$"
+
+
+class RegisterIn(BaseModel):
+    """Self-registration. Admin accounts can't be requested."""
+
+    name: str = Field(min_length=1, max_length=80)
+    email: str = Field(max_length=120, pattern=EMAIL_PATTERN)
+    password: str = Field(min_length=8, max_length=128)
+    requested_role: Literal["planner", "driver"] = "driver"
+
+
+class ApproveIn(BaseModel):
+    role: Role
+    truck_id: int | None = Field(None, ge=1, le=10)
+
+
 class UserCreate(BaseModel):
-    email: str = Field(min_length=3, max_length=120)
+    email: str = Field(max_length=120, pattern=EMAIL_PATTERN)
     name: str = Field(min_length=1, max_length=80)
     role: Role
     password: str = Field(min_length=8, max_length=128)
@@ -310,6 +335,11 @@ class CollectionOut(BaseModel):
     truck_id: int | None
     collected_at: datetime
     user_name: str | None = None
+
+    @field_validator("collected_at")
+    @classmethod
+    def _utc(cls, v):
+        return v.replace(tzinfo=timezone.utc) if v.tzinfo is None else v
     note: str | None = None
 
 
