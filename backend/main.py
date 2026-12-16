@@ -70,7 +70,10 @@ def health(db: Session = Depends(get_db)):
         model = {"loaded": False}
     first, last = data_range(db)
     data = {"first_day": first, "last_day": last, "earliest_as_of": earliest_as_of(first)} if last else None
-    return {"status": "ok", "model": model, "data": data, "auth": config.AUTH_ENABLED}
+    return {
+        "status": "ok", "model": model, "data": data,
+        "auth": config.AUTH_ENABLED, "registration": config.REGISTRATION_ENABLED,
+    }
 
 
 # Who can reach what. Drivers see bins, routes, pickups; planners also forecasts
