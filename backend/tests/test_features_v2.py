@@ -84,3 +84,41 @@ def test_admin_manages_users(client):
     assert client.post("/api/users", json={"email": "new.driver@wastewise.local", "name": "Dup",
                                            "role": "driver", "password": "long-enough-pw"}).status_code == 409
     assert client.delete(f"/api/users/{r.json()['id']}").status_code == 204
+
+
+def test_self_registration_needs_admin_approval(raw_client, client):
+    body = {"name": "Ravi Kumar", "email": "Ravi.K@Example.org", "password": "a-strong-pass", "requested_role": "planner"}
+    r = raw_client.post("/api/auth/register", json=body)
+    assert r.status_code == 201 and r.json()["status"] == "pending"
+    # Same reply for an existing email (no account probing), and no duplicate created.
+    assert raw_client.post("/api/auth/register", json=body).status_code == 201
+    assert raw_client.post("/api/auth/register", json={**body, "requested_role": "admin"}).status_code == 422
+    assert raw_client.post("/api/auth/register", json={**body, "email": "not-an-email"}).status_code == 422
+    assert raw_client.post("/api/auth/register", json={**body, "password": "short"}).status_code == 422
+
+    login = {"email": "ravi.k@example.org", "password": "a-strong-pass"}
+    r = raw_client.post("/api/auth/login", json=login)
+    assert r.status_code == 403 and "approve" in r.json()["detail"]
+
+    pending = [u for u in client.get("/api/users").json() if u["email"] == "ravi.k@example.org"]
+    assert len(pending) == 1 and pending[0]["status"] == "pending" and pending[0]["role"] == "planner"
+    r = client.post(f"/api/users/{pending[0]['id']}/approve", json={"role": "driver", "truck_id": 2})
+    assert r.status_code == 200 and r.json()["status"] == "active" and r.json()["truck_id"] == 2
+
+    r = raw_client.post("/api/auth/login", json=login)
+    assert r.status_code == 200 and r.json()["user"]["role"] == "driver"
+
+
+def test_health_reports_registration(raw_client):
+    assert raw_client.get("/api/health").json()["registration"] is True
+
+
+def test_rejected_request_can_apply_again(raw_client, client):
+    body = {"name": "Temp", "email": "temp.person@example.org", "password": "another-pass", "requested_role": "driver"}
+    raw_client.post("/api/auth/register", json=body)
+    u = next(x for x in client.get("/api/users").json() if x["email"] == "temp.person@example.org")
+    assert u["created_at"].endswith(("Z", "+00:00"))
+    assert client.delete(f"/api/users/{u['id']}").status_code == 204
+    assert not [x for x in client.get("/api/users").json() if x["email"] == "temp.person@example.org"]
+    raw_client.post("/api/auth/register", json=body)
+    assert [x for x in client.get("/api/users").json() if x["email"] == "temp.person@example.org"]
