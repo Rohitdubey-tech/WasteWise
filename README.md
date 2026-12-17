@@ -32,6 +32,7 @@ WasteWise forecasts how much waste each smart bin will receive over the next 7 d
   - automatic hot-reload of the new model.
 
 **Access**
+- **Registration:** people can request an account from the sign-in page as collection crew or planner. An admin approves it, choosing the role and truck, or rejects it. Set `REGISTRATION_ENABLED=false` to turn this off.
 - Sign-in with three roles:
   - **admin:** everything, plus users, retraining and sending alerts;
   - **planner:** dashboards, forecasts, analytics, routes;
@@ -162,8 +163,8 @@ Every data endpoint accepts `?as_of=YYYY-MM-DD` to answer as if that were the la
 
 | Method | Path | Roles |
 | --- | --- | --- |
-| POST | `/api/auth/login`, GET `/api/auth/me` | all |
-| GET/POST/DELETE | `/api/users` | admin |
+| POST | `/api/auth/login`, `/api/auth/register`, GET `/api/auth/me` | all (register is public) |
+| GET/POST/DELETE | `/api/users`, POST `/api/users/{id}/approve` | admin |
 | GET | `/api/zones`, `/api/bins`, `/api/bins/{id}` | all |
 | POST | `/api/bins/readings` | admin, planner |
 | GET | `/api/predictions` (next day, with actuals and accuracy when known), `/api/predictions/{bin_id}?days=7` | admin, planner |
