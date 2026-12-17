@@ -36,6 +36,7 @@ export default function MainLayout() {
   const kpis = useApi(() => (isStaff ? api.kpis() : none()), [asOf, isStaff]);
   const forecast = useApi(() => (isStaff ? api.forecast() : none()), [asOf, isStaff]);
   const alerts = useApi(() => (isStaff ? api.alerts() : none()), [asOf, isStaff]);
+  const users = useApi(() => (user?.role === "admin" ? api.users() : none()), [user?.role]);
 
   const range = health.data?.data;
   const latest = range?.last_day;
@@ -59,6 +60,7 @@ export default function MainLayout() {
   const counts = {
     critical: kpis.data?.critical_bins,
     collect: forecast.data?.bins_to_collect,
+    pending: users.data?.filter((u) => u.status === "pending").length,
   };
 
   return (

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { UserMinus } from "lucide-react";
+import { Check, UserMinus, X } from "lucide-react";
 import Card from "../components/Card";
 import PageHeader from "../components/PageHeader";
 import { Async } from "../components/States";
@@ -8,6 +8,66 @@ import { useApi } from "../hooks/useApi";
 import { api } from "../services/api";
 
 const EMPTY = { name: "", email: "", role: "driver", truck_id: 1, password: "" };
+
+function PendingRow({ u, onDone, onError }) {
+  const [role, setRole] = useState(u.role);
+  const [truck, setTruck] = useState(1);
+  const [busy, setBusy] = useState(false);
+  const approve = async () => {
+    setBusy(true);
+    try {
+      await api.approveUser(u.id, { role, truck_id: role === "driver" ? truck : null });
+      onDone(`${u.name} can now sign in as ${role}.`);
+    } catch (e) {
+      onError(e.message);
+      setBusy(false);
+    }
+  };
+  const reject = async () => {
+    if (!window.confirm(`Reject the request from ${u.name}?`)) return;
+    setBusy(true);
+    try {
+      await api.removeUser(u.id);
+      onDone(`Request from ${u.name} rejected.`);
+    } catch (e) {
+      onError(e.message);
+      setBusy(false);
+    }
+  };
+  return (
+    <tr>
+      <td className="strong">{u.name}</td>
+      <td>{u.email}</td>
+      <td className="muted small">{u.created_at ? new Date(u.created_at).toLocaleString() : "—"}</td>
+      <td>
+        <select className="input small" value={role} onChange={(e) => setRole(e.target.value)} aria-label={`Role for ${u.name}`}>
+          <option value="driver">Driver</option>
+          <option value="planner">Planner</option>
+          <option value="admin">Admin</option>
+        </select>
+      </td>
+      <td>
+        <select className="input small" value={truck} disabled={role !== "driver"} onChange={(e) => setTruck(Number(e.target.value))} aria-label={`Truck for ${u.name}`}>
+          {[1, 2, 3, 4, 5, 6].map((n) => (
+            <option key={n} value={n}>
+              Truck {n}
+            </option>
+          ))}
+        </select>
+      </td>
+      <td className="num">
+        <div className="badge-row" style={{ justifyContent: "flex-end" }}>
+          <button className="btn small" onClick={approve} disabled={busy}>
+            <Check size={13} aria-hidden /> Approve
+          </button>
+          <button className="btn btn-ghost small" onClick={reject} disabled={busy}>
+            <X size={13} aria-hidden /> Reject
+          </button>
+        </div>
+      </td>
+    </tr>
+  );
+}
 
 export default function Users() {
   const { user: me } = useAuth();
@@ -42,6 +102,41 @@ export default function Users() {
   return (
     <div className="page">
       <PageHeader description="Who can sign in, and what they can do. Admins manage users and retraining; planners see forecasts, analytics and routes; drivers see their own route and record pickups." />
+      <Async result={users} height={0}>
+        {(rows) => {
+          const pending = rows.filter((u) => u.status === "pending");
+          if (!pending.length) return null;
+          return (
+            <Card title={`Waiting for approval (${pending.length})`} subtitle="People who registered from the sign-in page. Choose their access, then approve." bodyClass="flush">
+              <table className="table">
+                <thead>
+                  <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Requested</th>
+                    <th>Role</th>
+                    <th>Truck</th>
+                    <th />
+                  </tr>
+                </thead>
+                <tbody>
+                  {pending.map((u) => (
+                    <PendingRow
+                      key={u.id}
+                      u={u}
+                      onDone={(text) => {
+                        setMsg({ ok: true, text });
+                        users.reload();
+                      }}
+                      onError={(text) => setMsg({ ok: false, text })}
+                    />
+                  ))}
+                </tbody>
+              </table>
+            </Card>
+          );
+        }}
+      </Async>
       <Card title="Add a user">
         <form className="users-form" onSubmit={create}>
           <label>
@@ -80,7 +175,9 @@ export default function Users() {
       </Card>
       <Card title="Users" bodyClass="flush">
         <Async result={users} height={200}>
-          {(rows) => (
+          {(all) => {
+            const rows = all.filter((u) => u.status !== "pending");
+            return (
             <table className="table">
               <thead>
                 <tr>
@@ -111,7 +208,8 @@ export default function Users() {
                 ))}
               </tbody>
             </table>
-          )}
+            );
+          }}
         </Async>
       </Card>
     </div>

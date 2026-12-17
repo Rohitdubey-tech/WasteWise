@@ -12,7 +12,7 @@ const NAV = [
 ];
 const GENERAL = [
   { to: "/model", label: "Model Insights", icon: BrainCircuit, roles: ["admin", "planner"] },
-  { to: "/users", label: "Users", icon: Users, roles: ["admin"] },
+  { to: "/users", label: "Users", icon: Users, roles: ["admin"], badge: "pending" },
 ];
 
 function Item({ to, label, icon: Icon, end, count }) {
@@ -40,7 +40,7 @@ export default function Sidebar({ health, counts = {}, role, theme, onToggleThem
         ))}
         <div className="nav-section">General</div>
         {general.map((n) => (
-          <Item key={n.to} {...n} />
+          <Item key={n.to} {...n} count={n.badge ? counts[n.badge] : 0} />
         ))}
         <button className="switch-row" onClick={onToggleTheme} role="switch" aria-checked={theme === "dark"}>
           <Moon size={16} aria-hidden />

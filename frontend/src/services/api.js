@@ -34,7 +34,7 @@ export async function request(path, { method = "GET", params, body } = {}) {
   const token = auth.token();
   if (token) headers.Authorization = `Bearer ${token}`;
   const res = await fetch(url, { method, headers, body: body ? JSON.stringify(body) : undefined });
-  if (res.status === 401 && !path.startsWith("/api/auth/login")) {
+  if (res.status === 401 && !path.startsWith("/api/auth/")) {
     auth.set(null);
     window.dispatchEvent(new Event("wastewise:logout"));
   }
@@ -55,6 +55,8 @@ export const api = {
   // auth & users
   login: (email, password) => request("/api/auth/login", { method: "POST", body: { email, password } }),
   me: () => request("/api/auth/me"),
+  register: (body) => request("/api/auth/register", { method: "POST", body }),
+  approveUser: (id, body) => request(`/api/users/${id}/approve`, { method: "POST", body }),
   users: () => request("/api/users"),
   createUser: (body) => request("/api/users", { method: "POST", body }),
   removeUser: (id) => request(`/api/users/${id}`, { method: "DELETE" }),
