@@ -4,3 +4,8 @@
 **/*.db
 **/.pytest_cache
 notebooks/.ipynb_checkpoints
+**/.wastewise_secret
+**/cache
+**/.env
+ml/datasets/backup_*
+.git
