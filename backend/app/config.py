@@ -25,8 +25,17 @@ SEED_ON_STARTUP = os.getenv("SEED_ON_STARTUP", "true").lower() == "true"
 AUTH_ENABLED = os.getenv("AUTH_ENABLED", "true").lower() == "true"
 SECRET_KEY = os.getenv("WASTEWISE_SECRET", "")
 TOKEN_HOURS = int(os.getenv("TOKEN_HOURS", "12"))
-# Self-registration from the sign-in page; new accounts wait for an admin's approval.
-REGISTRATION_ENABLED = os.getenv("REGISTRATION_ENABLED", "true").lower() == "true"
+# Self-registration from the sign-in page:
+#   open     - new accounts can sign in straight away with the role they picked (crew or planner)
+#   approval - new accounts wait until an admin approves them
+#   off      - no registration; admins create accounts
+REGISTRATION_MODE = os.getenv("REGISTRATION_MODE", "open").lower()
+if REGISTRATION_MODE not in ("open", "approval", "off"):
+    REGISTRATION_MODE = "open"
+
+# One-click "Try the demo" sign-in as the seeded demo admin / planner / driver.
+# Turn off (DEMO_LOGIN=false) anywhere real data is involved.
+DEMO_LOGIN = os.getenv("DEMO_LOGIN", "true").lower() == "true"
 
 # Model operations: retrain every N hours from the database (0 = only on demand).
 RETRAIN_EVERY_HOURS = float(os.getenv("RETRAIN_EVERY_HOURS", "0"))
