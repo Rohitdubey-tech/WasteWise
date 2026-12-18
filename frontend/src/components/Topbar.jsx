@@ -249,13 +249,13 @@ export default function Topbar({ date, isLatest, min, max, onDateChange, alerts 
           <>
             <button className="chip button" onClick={onExport} disabled={exporting}>
               <Download size={14} aria-hidden />
-              {exporting ? "Exporting…" : "Export"}
+              <span className="label-text">{exporting ? "Exporting…" : "Export"}</span>
             </button>
             <AlertsBell alerts={alerts} isAdmin={user?.role === "admin"} />
             <span className="divider" aria-hidden />
-            <button className="btn" onClick={() => navigate("/routes")}>
+            <button className="btn" onClick={() => navigate("/routes")} aria-label="Plan routes">
               <Plus size={15} aria-hidden />
-              Plan routes
+              <span className="label-text">Plan routes</span>
             </button>
           </>
         )}

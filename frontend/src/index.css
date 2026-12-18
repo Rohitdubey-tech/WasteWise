@@ -524,3 +524,19 @@ input[type="date"].input::-webkit-calendar-picker-indicator { filter: invert(0.8
 .ellipsis { max-width: 130px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .fillbar.compact { min-width: 80px; }
 .forecast-grid { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }
+
+/* Compact top bar on narrower screens */
+.topbar-actions { flex-wrap: nowrap; }
+@media (max-width: 1320px) {
+  .search { width: 190px; }
+  .search kbd { display: none; }
+}
+@media (max-width: 1180px) {
+  .search { width: 150px; }
+  .topbar .label-text { display: none; }
+  .topbar .chip.button, .topbar .btn { padding: 0 11px; }
+  .datepick-tag { display: none; }
+}
+@media (max-width: 900px) {
+  .topbar-actions { flex-wrap: wrap; }
+}
