@@ -115,6 +115,7 @@ docker compose up --build
 ```
 
 - Dashboard: http://localhost:8080. API docs: http://localhost:8010/docs.
+- If those ports are taken (for example by a local dev server), pick others: `API_PORT=8011 WEB_PORT=8081 docker compose up --build`.
 - PostgreSQL holds the data. The trained model and the road-distance cache live in named volumes, so retraining survives restarts.
 
 ## Using real data
