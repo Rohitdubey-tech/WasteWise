@@ -5,9 +5,12 @@ import json
 import threading
 from datetime import date, timedelta
 
+import logging
+
 import joblib
 import numpy as np
 import pandas as pd
+import sklearn
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
@@ -25,6 +28,7 @@ from ml.feature_engineering.features import (
     calendar_flags,
 )
 
+log = logging.getLogger("wastewise.model")
 _lock = threading.Lock()
 _bundle: dict | None = None
 _bundle_mtime: float | None = None
@@ -45,6 +49,12 @@ def load_model(force: bool = False) -> dict:
             bundle = joblib.load(MODEL_PATH)
             if bundle.get("format") != 2:
                 raise ModelNotTrained("The saved model is from an older version. Retrain with `python -m ml.training.train`.")
+            trained_with = bundle.get("sklearn_version")
+            if trained_with and trained_with != sklearn.__version__:
+                log.warning(
+                    "Model was trained with scikit-learn %s but %s is installed; predictions may be wrong. "
+                    "Install scikit-learn==%s or retrain.", trained_with, sklearn.__version__, trained_with,
+                )
             _bundle, _bundle_mtime = bundle, mtime
             _cache.clear()
     return _bundle

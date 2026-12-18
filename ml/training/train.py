@@ -24,6 +24,7 @@ import time
 from datetime import datetime, timezone
 
 import joblib
+import sklearn
 import numpy as np
 import pandas as pd
 from sklearn.compose import ColumnTransformer
@@ -324,6 +325,7 @@ def main(source: str = "csv", database_url: str | None = None, log=print) -> dic
             "horizons": horizons,
             "calibrator": calibrator,
             "test_mae_h1": horizon_metrics[0]["mae"],
+            "sklearn_version": sklearn.__version__,
         },
         tmp,
         compress=3,
