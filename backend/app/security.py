@@ -21,6 +21,8 @@ _bearer = HTTPBearer(auto_error=False)
 def _secret() -> str:
     """Signing key: WASTEWISE_SECRET, else a random key kept in backend/.wastewise_secret."""
     if SECRET_KEY:
+        if len(SECRET_KEY) < 32:
+            raise RuntimeError("WASTEWISE_SECRET must be at least 32 characters (try `openssl rand -hex 32`).")
         return SECRET_KEY
     path = BACKEND_DIR / ".wastewise_secret"
     if not path.exists():

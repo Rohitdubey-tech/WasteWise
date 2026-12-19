@@ -305,6 +305,10 @@ class RegisterIn(BaseModel):
     requested_role: Literal["planner", "driver"] = "driver"
 
 
+class DemoLoginIn(BaseModel):
+    role: Literal["admin", "planner", "driver"]
+
+
 class ApproveIn(BaseModel):
     role: Role
     truck_id: int | None = Field(None, ge=1, le=10)

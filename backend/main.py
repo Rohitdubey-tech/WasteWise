@@ -72,7 +72,10 @@ def health(db: Session = Depends(get_db)):
     data = {"first_day": first, "last_day": last, "earliest_as_of": earliest_as_of(first)} if last else None
     return {
         "status": "ok", "model": model, "data": data,
-        "auth": config.AUTH_ENABLED, "registration": config.REGISTRATION_ENABLED,
+        "auth": config.AUTH_ENABLED,
+        "registration": config.REGISTRATION_MODE != "off",
+        "registration_mode": config.REGISTRATION_MODE,
+        "demo_login": config.DEMO_LOGIN,
     }
 
 
