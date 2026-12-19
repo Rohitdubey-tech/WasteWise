@@ -9,7 +9,7 @@ TMP_DB = Path(__file__).parent / "test_wastewise.db"
 os.environ["DATABASE_URL"] = f"sqlite:///{TMP_DB}"
 os.environ["WEATHER_PROVIDER"] = "off"
 os.environ["ROUTING_PROVIDER"] = "straight"
-os.environ["WASTEWISE_SECRET"] = "test-secret"
+os.environ["WASTEWISE_SECRET"] = "test-secret-for-the-api-test-suite-0123456789"
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from fastapi.testclient import TestClient  # noqa: E402
