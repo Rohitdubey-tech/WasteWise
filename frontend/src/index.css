@@ -540,3 +540,18 @@ input[type="date"].input::-webkit-calendar-picker-indicator { filter: invert(0.8
 @media (max-width: 900px) {
   .topbar-actions { flex-wrap: wrap; }
 }
+
+/* ---------- demo sign-in ---------- */
+.demo-login { display: flex; flex-direction: column; gap: 12px; }
+.demo-divider { display: flex; align-items: center; gap: 10px; color: var(--ink-3); font-size: 12px; }
+.demo-divider::before, .demo-divider::after { content: ""; flex: 1; height: 1px; background: var(--line-2); }
+.demo-buttons { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.demo-btn {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 3px; padding: 10px 11px; border-radius: 12px;
+  border: 1px solid var(--line-2); background: var(--card); color: var(--ink); font: inherit; text-align: left; cursor: pointer;
+}
+.demo-btn svg { color: var(--brand); margin-bottom: 2px; }
+.demo-btn:hover:not(:disabled) { border-color: var(--brand); background: var(--brand-soft); }
+.demo-btn:disabled { opacity: 0.6; cursor: wait; }
+.demo-btn .tiny { line-height: 1.3; }
+@media (max-width: 420px) { .demo-buttons { grid-template-columns: 1fr; } }

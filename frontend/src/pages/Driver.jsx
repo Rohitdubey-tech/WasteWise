@@ -22,7 +22,10 @@ export default function Driver() {
   const date = plan.data?.forecast_date;
   const events = useApi(() => (date ? api.collections(date) : Promise.resolve([])), [date]);
 
-  const truckId = isDriver ? user.truck_id : pick || plan.data?.trucks[0]?.truck_id;
+  // Drivers with an assigned truck see only that truck; others (staff, or new crew
+  // accounts without a truck yet) choose one.
+  const fixedTruck = isDriver && user.truck_id ? user.truck_id : null;
+  const truckId = fixedTruck || pick || plan.data?.trucks[0]?.truck_id;
   const truck = plan.data?.trucks.find((t) => t.truck_id === truckId);
   const eventFor = useMemo(() => Object.fromEntries((events.data || []).map((e) => [e.bin_id, e])), [events.data]);
 
@@ -54,7 +57,7 @@ export default function Driver() {
             : "Loading today's route…"
         }
       >
-        {!isDriver && plan.data && (
+        {!fixedTruck && plan.data && (
           <div className="segmented" role="group" aria-label="Truck">
             {plan.data.trucks.map((t) => (
               <button key={t.truck_id} className={t.truck_id === truckId ? "active" : ""} onClick={() => setPick(t.truck_id)}>

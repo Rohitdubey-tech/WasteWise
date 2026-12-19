@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, Navigate, useLocation, useNavigate } from "react-router-dom";
-import { BellRing, CheckCircle2, Route, TrendingUp } from "lucide-react";
+import { BellRing, BrainCircuit, CheckCircle2, Route, TrendingUp, Truck } from "lucide-react";
 import CityIllustration from "../components/CityIllustration";
 import { homeFor, useAuth } from "../hooks/useAuth";
 import { useTheme } from "../hooks/useTheme";
@@ -54,7 +54,9 @@ function SignInForm() {
   );
 }
 
-function RegisterForm() {
+function RegisterForm({ mode }) {
+  const { adopt } = useAuth();
+  const navigate = useNavigate();
   const [form, setForm] = useState({ name: "", email: "", password: "", confirm: "", requested_role: "driver" });
   const [error, setError] = useState(null);
   const [busy, setBusy] = useState(false);
@@ -71,10 +73,16 @@ function RegisterForm() {
     setBusy(true);
     try {
       const { confirm: _confirm, ...body } = form;
-      await api.register(body);
+      const res = await api.register(body);
+      if (res.access_token) {
+        navigate(homeFor(adopt(res)), { replace: true });
+        return;
+      }
       setDone(true);
     } catch (err) {
       setError(err.status === 422 ? "Check the email address, and use a password of at least 8 characters." : err.message);
+      setBusy(false);
+      return;
     } finally {
       setBusy(false);
     }
@@ -131,12 +139,54 @@ function RegisterForm() {
       </div>
       {error && <div className="banner error">{error}</div>}
       <button className="btn" disabled={busy}>
-        {busy ? "Sending…" : "Request access"}
+        {busy ? "Creating account…" : mode === "approval" ? "Request access" : "Create account"}
       </button>
-      <p className="muted tiny" style={{ margin: 0 }}>
-        New accounts are checked by an administrator before they can sign in.
-      </p>
+      {mode === "approval" && (
+        <p className="muted tiny" style={{ margin: 0 }}>
+          New accounts are checked by an administrator before they can sign in.
+        </p>
+      )}
     </form>
+  );
+}
+
+const DEMO = [
+  { role: "admin", label: "Admin", icon: BrainCircuit, text: "Everything, incl. users and retraining" },
+  { role: "planner", label: "Planner", icon: Route, text: "Dashboards, forecasts, routes" },
+  { role: "driver", label: "Driver", icon: Truck, text: "Truck 1's stops and pickups" },
+];
+
+function DemoLogin() {
+  const { adopt } = useAuth();
+  const navigate = useNavigate();
+  const [busy, setBusy] = useState(null);
+  const [error, setError] = useState(null);
+  const go = async (role) => {
+    setBusy(role);
+    setError(null);
+    try {
+      navigate(homeFor(adopt(await api.demoLogin(role))), { replace: true });
+    } catch (err) {
+      setError(err.message);
+      setBusy(null);
+    }
+  };
+  return (
+    <div className="demo-login">
+      <div className="demo-divider">
+        <span>or try the demo</span>
+      </div>
+      <div className="demo-buttons">
+        {DEMO.map(({ role, label, icon: Icon, text }) => (
+          <button key={role} type="button" className="demo-btn" onClick={() => go(role)} disabled={busy !== null} title={text}>
+            <Icon size={16} aria-hidden />
+            <span className="strong">{busy === role ? "Opening…" : label}</span>
+            <span className="muted tiny">{text}</span>
+          </button>
+        ))}
+      </div>
+      {error && <div className="banner error">{error}</div>}
+    </div>
   );
 }
 
@@ -153,6 +203,7 @@ export default function Login() {
 
   if (user) return <Navigate to={homeFor(user)} replace />;
   const canRegister = health?.registration !== false;
+  const regMode = health?.registration_mode || "open";
 
   return (
     <div className="auth-page">
@@ -197,7 +248,9 @@ export default function Login() {
             Waste<span>Wise.</span>
           </div>
           <div>
-            <h2 className="auth-title">{mode === "register" ? "Request an account" : "Welcome back"}</h2>
+            <h2 className="auth-title">
+              {mode === "register" ? (regMode === "approval" ? "Request an account" : "Create your account") : "Welcome back"}
+            </h2>
             <p className="muted small" style={{ margin: "4px 0 0" }}>
               {mode === "register"
                 ? "For city operations staff and collection crews."
@@ -214,7 +267,8 @@ export default function Login() {
               </Link>
             </div>
           )}
-          {mode === "register" && canRegister ? <RegisterForm /> : <SignInForm />}
+          {mode === "register" && canRegister ? <RegisterForm mode={regMode} /> : <SignInForm />}
+          {mode !== "register" && health?.demo_login && <DemoLogin />}
         </div>
       </section>
     </div>

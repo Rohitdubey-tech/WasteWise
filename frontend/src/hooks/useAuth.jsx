@@ -32,12 +32,22 @@ export function AuthProvider({ children }) {
     return res.user;
   }, []);
 
+  // Adopt a session returned by registration or demo sign-in.
+  const adopt = useCallback((res) => {
+    auth.set(res.access_token);
+    setUser(res.user);
+    return res.user;
+  }, []);
+
   const logout = useCallback(() => {
     auth.set(null);
     setUser(null);
   }, []);
 
-  const value = useMemo(() => ({ user, ready, login, logout, isStaff: user && user.role !== "driver" }), [user, ready, login, logout]);
+  const value = useMemo(
+    () => ({ user, ready, login, adopt, logout, isStaff: user && user.role !== "driver" }),
+    [user, ready, login, adopt, logout],
+  );
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }
 

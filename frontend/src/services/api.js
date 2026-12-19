@@ -56,6 +56,7 @@ export const api = {
   login: (email, password) => request("/api/auth/login", { method: "POST", body: { email, password } }),
   me: () => request("/api/auth/me"),
   register: (body) => request("/api/auth/register", { method: "POST", body }),
+  demoLogin: (role) => request("/api/auth/demo", { method: "POST", body: { role } }),
   approveUser: (id, body) => request(`/api/users/${id}/approve`, { method: "POST", body }),
   users: () => request("/api/users"),
   createUser: (body) => request("/api/users", { method: "POST", body }),
