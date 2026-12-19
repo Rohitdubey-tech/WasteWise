@@ -32,7 +32,8 @@ WasteWise forecasts how much waste each smart bin will receive over the next 7 d
   - automatic hot-reload of the new model.
 
 **Access**
-- **Registration:** people can request an account from the sign-in page as collection crew or planner. An admin approves it, choosing the role and truck, or rejects it. Set `REGISTRATION_ENABLED=false` to turn this off.
+- **Registration:** anyone can create an account from the sign-in page as collection crew or planner and use it straight away; crew pick their truck in the route view. `REGISTRATION_MODE=approval` makes new accounts wait for an admin (who sets the role and truck); `off` disables sign-up.
+- **Try the demo:** the sign-in page has one-click buttons to enter as the demo admin, planner or driver. The server issues the session, so no password is in the page. Set `DEMO_LOGIN=false` wherever real data is involved.
 - Sign-in with three roles:
   - **admin:** everything, plus users, retraining and sending alerts;
   - **planner:** dashboards, forecasts, analytics, routes;
@@ -81,7 +82,7 @@ cd backend && uvicorn main:app --reload --port 8010
 cd frontend && npm install && npm run dev
 ```
 
-Open http://localhost:5190 and sign in. The local demo accounts (admin, planner, two drivers) and their passwords are in `backend/app/database/seed_users.py`. Change them, or set the `DEMO_*_PASSWORD` variables, before anyone else can reach the app.
+Open http://localhost:5190. Use **Try the demo**, create an account, or sign in with a demo account; the demo accounts (admin, planner, two drivers) and their passwords are in `backend/app/database/seed_users.py`. Before anyone else can reach the app, change those passwords (or set the `DEMO_*_PASSWORD` variables) and set `DEMO_LOGIN=false`.
 
 ### Configuration
 
@@ -94,6 +95,8 @@ All settings are environment variables; see `backend/.env.example`. The main one
 | `WEATHER_PROVIDER` | `openmeteo` | `off` uses recent weather only |
 | `ROUTING_PROVIDER` / `OSRM_URL` | `osrm` / public demo server | `straight` skips road routing; point `OSRM_URL` at your own server for production |
 | `RETRAIN_EVERY_HOURS` | `0` | Scheduled retraining from the database |
+| `REGISTRATION_MODE` | `open` | `open` (instant access), `approval` (admin approves) or `off` |
+| `DEMO_LOGIN` | `true` | One-click demo sign-in on the login page |
 | `SMTP_*`, `ALERT_EMAIL_*`, `ALERT_WEBHOOK_URL` | off | Alert digest delivery |
 
 ### Tests
@@ -164,7 +167,7 @@ Every data endpoint accepts `?as_of=YYYY-MM-DD` to answer as if that were the la
 
 | Method | Path | Roles |
 | --- | --- | --- |
-| POST | `/api/auth/login`, `/api/auth/register`, GET `/api/auth/me` | all (register is public) |
+| POST | `/api/auth/login`, `/api/auth/register`, `/api/auth/demo`, GET `/api/auth/me` | all (register and demo are public) |
 | GET/POST/DELETE | `/api/users`, POST `/api/users/{id}/approve` | admin |
 | GET | `/api/zones`, `/api/bins`, `/api/bins/{id}` | all |
 | POST | `/api/bins/readings` | admin, planner |
