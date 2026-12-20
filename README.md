@@ -313,8 +313,8 @@ Interactive docs are served at `/docs`. Every data endpoint accepts `?as_of=YYYY
 
 <div align="center">
 
-Built end to end by **[Your Name]**: data simulation, ML, optimisation, backend, frontend, testing and deployment.
+Built end to end by Rohit Kumar Dubey: data simulation, ML, optimisation, backend, frontend, testing and deployment.
 
-[LinkedIn](https://www.linkedin.com/in/your-profile) · [Email](mailto:you@example.com) · [Portfolio](https://your-site.example)
+[LinkedIn](https://www.linkedin.com/in/rohit-dubeytech/) · [Email](mailto:rohitdubey0601@gmail.com) · [Portfolio](https://rohitportfolio6.netlify.app/)
 
 </div>
