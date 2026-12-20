@@ -28,7 +28,7 @@ services:
       - key: ROUTING_PROVIDER
         value: osrm
       - key: CORS_ORIGINS
-        value: "*"
+        value: https://waste-wise-beryl.vercel.app,https://waste-wise-git-main-rohitdubey-techs-projects.vercel.app,http://localhost:5190
 
 databases:
   - name: wastewise-db
