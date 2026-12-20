@@ -1,0 +1,37 @@
+services:
+  - type: web
+    name: wastewise-api
+    runtime: docker
+    plan: free
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: .
+    healthCheckPath: /api/health
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: wastewise-db
+          property: connectionString
+      - key: WASTEWISE_SECRET
+        generateValue: true
+      - key: WASTEWISE_ROOT
+        value: /app
+      - key: SEED_ON_STARTUP
+        value: "true"
+      - key: AUTH_ENABLED
+        value: "true"
+      - key: REGISTRATION_MODE
+        value: open
+      - key: DEMO_LOGIN
+        value: "true"
+      - key: WEATHER_PROVIDER
+        value: openmeteo
+      - key: ROUTING_PROVIDER
+        value: osrm
+      - key: CORS_ORIGINS
+        value: "*"
+
+databases:
+  - name: wastewise-db
+    plan: free
+    databaseName: wastewise
+    user: wastewise

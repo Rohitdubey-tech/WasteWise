@@ -15,4 +15,4 @@ RUN test -f ml/saved_models/waste_model.joblib || python -m ml.training.train
 
 WORKDIR /app/backend
 EXPOSE 8010
-CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8010"]
+CMD ["sh", "-c", "uvicorn main:app --host 0.0.0.0 --port ${PORT:-8010}"]

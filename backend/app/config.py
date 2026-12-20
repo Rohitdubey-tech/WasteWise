@@ -12,7 +12,12 @@ ROOT_DIR = Path(os.getenv("WASTEWISE_ROOT", BACKEND_DIR.parent)).resolve()
 if str(ROOT_DIR) not in sys.path:
     sys.path.insert(0, str(ROOT_DIR))
 
-DATABASE_URL = os.getenv("DATABASE_URL", f"sqlite:///{BACKEND_DIR / 'wastewise.db'}")
+_raw_db_url = os.getenv("DATABASE_URL", f"sqlite:///{BACKEND_DIR / 'wastewise.db'}")
+if _raw_db_url.startswith("postgres://"):
+    _raw_db_url = "postgresql+psycopg2://" + _raw_db_url[len("postgres://"):]
+elif _raw_db_url.startswith("postgresql://"):
+    _raw_db_url = "postgresql+psycopg2://" + _raw_db_url[len("postgresql://"):]
+DATABASE_URL = _raw_db_url
 CORS_ORIGINS = [
     o.strip()
     for o in os.getenv("CORS_ORIGINS", "http://localhost:5190,http://127.0.0.1:5190,http://localhost:8080").split(",")
